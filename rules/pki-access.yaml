@@ -1,0 +1,2373 @@
+[
+  {
+    "id": "ADS-RPKI-001",
+    "title": "ESC1 · Subject identity on authentication certificates",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC1",
+      "Locksmith2:ESC1"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-001.reviewed_count",
+      "OwnerReview:ADS-RPKI-001.exception_count",
+      "OwnerReview:ADS-RPKI-001.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures issuance profiles accepting unverified requester-supplied identity for authentication outside the signed issuance policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Devices without directory identities may require a separate profile.",
+    "remediation_steps": [
+      "Require an approved identity source or independent identity verification at issuance.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare subject identity on authentication certificates evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-002",
+    "title": "ESC2 · Unrestricted certificate purposes",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC2",
+      "Locksmith2:ESC2"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-002.reviewed_count",
+      "OwnerReview:ADS-RPKI-002.exception_count",
+      "OwnerReview:ADS-RPKI-002.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures published profiles allowing any purpose or unrestricted use outside the approved purpose register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Existing signing and authentication workloads may share a profile.",
+    "remediation_steps": [
+      "Limit the profile to the application purposes its owner documented.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unrestricted certificate purposes evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-003",
+    "title": "ESC3 · Enrollment agent scope",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC3",
+      "Locksmith2:ESC3"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-003.reviewed_count",
+      "OwnerReview:ADS-RPKI-003.exception_count",
+      "OwnerReview:ADS-RPKI-003.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures agent authorizations exceeding the approved combinations of recipient, purpose and issuing authority. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Delegated enrollment operators may need new scope assignments.",
+    "remediation_steps": [
+      "Constrain agent authorization and obtain issuance-owner approval for retained exceptions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare enrollment agent scope evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-004",
+    "title": "ESC4 · Template administration",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC4",
+      "Locksmith2:ESC4"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-004.reviewed_count",
+      "OwnerReview:ADS-RPKI-004.exception_count",
+      "OwnerReview:ADS-RPKI-004.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures published templates with an owner or effective editor outside the approved template custodian register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Automation that maintains templates may rely on delegated access.",
+    "remediation_steps": [
+      "Restore the approved administrative assignments and document delegated maintainers.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare template administration evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-005",
+    "title": "ESC5 · PKI directory administration",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC5"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-005.reviewed_count",
+      "OwnerReview:ADS-RPKI-005.exception_count",
+      "OwnerReview:ADS-RPKI-005.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures PKI directory containers or trust objects with unapproved effective custodians. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Hierarchy renewal and publication depend on legitimate delegated operators.",
+    "remediation_steps": [
+      "Review each affected control plane with the forest PKI owner and restore approved custody.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare pki directory administration evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-006",
+    "title": "ESC6 · CA subject alternative name policy",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC6",
+      "Locksmith2:ESC6"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-006.reviewed_count",
+      "OwnerReview:ADS-RPKI-006.exception_count",
+      "OwnerReview:ADS-RPKI-006.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures issuing authorities accepting requester-provided alternative identities through request attributes outside approved policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Applications that provide names separately from the request may require reenrollment changes.",
+    "remediation_steps": [
+      "Review the CA policy module setting with the issuing authority owner and migrate approved exceptions to a controlled workflow.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare ca subject alternative name policy evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-007",
+    "title": "ESC7 · CA operator assignments",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC7",
+      "Locksmith2:ESC7"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-007.reviewed_count",
+      "OwnerReview:ADS-RPKI-007.exception_count",
+      "OwnerReview:ADS-RPKI-007.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures effective CA administrator or certificate manager assignments outside the approved CA role register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Certificate approvals and revocation work may need a replacement operator.",
+    "remediation_steps": [
+      "Review certificate manager restrictions and correct the CA role assignment.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare ca operator assignments evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-008",
+    "title": "ESC8 · Web enrollment transport protection",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC8",
+      "Locksmith2:ESC8"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-008.reviewed_count",
+      "OwnerReview:ADS-RPKI-008.exception_count",
+      "OwnerReview:ADS-RPKI-008.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures active Windows-integrated enrollment applications that accept NTLM and lack required TLS or effective Extended Protection for Authentication. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Proxy and legacy enrollment clients may need changes.",
+    "remediation_steps": [
+      "Apply Microsoft KB5005413 mitigations to Web Enrollment and Certificate Enrollment Web Service, accounting for TLS termination.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare web enrollment transport protection evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://specterops.io/blog/2021/06/17/certified-pre-owned/",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-009",
+    "title": "ESC9 · Template SID extension policy",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC9"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-009.reviewed_count",
+      "OwnerReview:ADS-RPKI-009.exception_count",
+      "OwnerReview:ADS-RPKI-009.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures authentication templates configured to suppress the directory security extension contrary to issuance policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Custom or offline identity providers may use an alternative strong mapping.",
+    "remediation_steps": [
+      "Confirm alternate strong mappings before changing the template and piloting renewal.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare template sid extension policy evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-010",
+    "title": "ESC10 · Effective certificate mapping policy",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC10"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-010.reviewed_count",
+      "OwnerReview:ADS-RPKI-010.exception_count",
+      "OwnerReview:ADS-RPKI-010.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures authentication endpoints permitting weak certificate mapping under the effective policy for their installed update level. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "On updated supported DCs, the September 2025 update retired StrongCertificateBindingEnforcement. Interpret each endpoint's effective mapping using installed updates.",
+    "impact_of_fix": "Legacy smart cards and non-Microsoft issuers may need new mappings.",
+    "remediation_steps": [
+      "Assess KDC and Schannel separately and migrate affected clients to supported strong mappings.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective certificate mapping policy evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-011",
+    "title": "ESC11 · RPC enrollment privacy",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC11",
+      "Locksmith2:ESC11"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-011.reviewed_count",
+      "OwnerReview:ADS-RPKI-011.exception_count",
+      "OwnerReview:ADS-RPKI-011.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures active CA RPC enrollment interfaces where effective configuration does not require packet privacy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Old RPC clients may stop enrolling.",
+    "remediation_steps": [
+      "Stage the interface encryption requirement with representative RPC enrollment clients.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare rpc enrollment privacy evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-012",
+    "title": "ESC12 · YubiHSM2 CA host access",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC12"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-012.reviewed_count",
+      "OwnerReview:ADS-RPKI-012.exception_count",
+      "OwnerReview:ADS-RPKI-012.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures applicable YubiHSM2-backed CA hosts whose interactive access or key-provider isolation fails the vendor-reviewed custody policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "HSM presence alone cannot establish this control. Missing access or provider evidence gives NOT_EVALUATED.",
+    "impact_of_fix": "Key ceremonies and support procedures may need new operator roles.",
+    "remediation_steps": [
+      "Have the HSM custodian restrict interactive access and review host and provider hardening without inspecting key material.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare yubihsm2 ca host access evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://pkiblog.knobloch.info/esc12-shell-access-to-adcs-ca-with-yubihsm",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-013",
+    "title": "ESC13 · Issuance policy group links",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC13"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-013.reviewed_count",
+      "OwnerReview:ADS-RPKI-013.exception_count",
+      "OwnerReview:ADS-RPKI-013.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures issuance policies whose associated directory group is outside the identity owner's approved authorization register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Applications may grant access based on intentional certificate-derived authorization.",
+    "remediation_steps": [
+      "Review authorization semantics with relying parties before changing the issuance-policy association.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare issuance policy group links evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-014",
+    "title": "ESC14 · Explicit certificate mappings",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC14"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-014.reviewed_count",
+      "OwnerReview:ADS-RPKI-014.exception_count",
+      "OwnerReview:ADS-RPKI-014.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures weak explicit account mapping forms effective for a relying party outside the approved migration exception register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Mapping replacement may require certificate serial and issuer coordination.",
+    "remediation_steps": [
+      "Replace legacy explicit mappings with supported strong mappings and verify existing client authentication.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare explicit certificate mappings evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-015",
+    "title": "ESC15 · Application policy patch assurance",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Microsoft Defender for Identity:ESC15",
+      "Locksmith2:ESC15"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-015.reviewed_count",
+      "OwnerReview:ADS-RPKI-015.exception_count",
+      "OwnerReview:ADS-RPKI-015.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures issuing authorities confirmed affected by CVE-2024-49019 with applicable published version-one templates. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "Renewal and maintenance windows depend on CA availability.",
+    "remediation_steps": [
+      "Validate the issuer update against the applicable Microsoft release and stage the supported patch.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare application policy patch assurance evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-016",
+    "title": "ESC16 · CA-wide SID extension policy",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith2:ESC16"
+    ],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-016.reviewed_count",
+      "OwnerReview:ADS-RPKI-016.exception_count",
+      "OwnerReview:ADS-RPKI-016.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures issuing authorities suppressing the AD security extension across issuance contrary to the approved mapping policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The result describes an attested control exception. Approved lifecycle exceptions and compensating controls require review.",
+    "impact_of_fix": "External issuers and distinct policy modules can have different issuance contracts.",
+    "remediation_steps": [
+      "Review CA-wide extension suppression and verify the identity mapping on representative newly issued certificates.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare ca-wide sid extension policy evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "https://github.com/ly4k/Certipy/wiki/03-%E2%80%90-Resources",
+      "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers",
+      "https://github.com/jakehildreth/Locksmith2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-017",
+    "title": "Issuing authority inventory",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-017.reviewed_count",
+      "OwnerReview:ADS-RPKI-017.exception_count",
+      "OwnerReview:ADS-RPKI-017.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures enterprise issuing authority registrations unmatched to the current PKI asset register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "A renewed CA certificate can represent the same authority.",
+    "remediation_steps": [
+      "Reconcile CA identities and documented replacement or retirement dates.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare issuing authority inventory evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-018",
+    "title": "Template publication reconciliation",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-018.reviewed_count",
+      "OwnerReview:ADS-RPKI-018.exception_count",
+      "OwnerReview:ADS-RPKI-018.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures published template assignments absent from the issuer's authorized publication register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Template definitions can exist without being published.",
+    "remediation_steps": [
+      "Review stale publications with the enrollment owner before retiring them.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare template publication reconciliation evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-019",
+    "title": "Enterprise authentication trust",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-019.reviewed_count",
+      "OwnerReview:ADS-RPKI-019.exception_count",
+      "OwnerReview:ADS-RPKI-019.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures NTAuth certificate fingerprints absent from the approved enterprise authentication issuer register. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Offline roots and retired issuers can legitimately remain trusted.",
+    "remediation_steps": [
+      "Confirm each certificate's lineage and retain documented migration overlaps.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare enterprise authentication trust evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-020",
+    "title": "Issuer certificate validity",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-020.reviewed_count",
+      "OwnerReview:ADS-RPKI-020.exception_count",
+      "OwnerReview:ADS-RPKI-020.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures in-service issuing authority certificates beyond their notAfter time at snapshot UTC. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Historical certificates used only for validation require separate treatment.",
+    "remediation_steps": [
+      "Plan issuer renewal and validate chain building from representative clients.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare issuer certificate validity evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-021",
+    "title": "Issuer certificate renewal horizon",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-021.reviewed_count",
+      "OwnerReview:ADS-RPKI-021.exception_count",
+      "OwnerReview:ADS-RPKI-021.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures active issuers inside their owner-approved renewal lead time without an approved renewal order. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "The local renewal horizon depends on key custody and service windows.",
+    "remediation_steps": [
+      "Assign a renewal owner, confirm dependencies and schedule the ceremony.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare issuer certificate renewal horizon evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-022",
+    "title": "Authority information access publication",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-022.reviewed_count",
+      "OwnerReview:ADS-RPKI-022.exception_count",
+      "OwnerReview:ADS-RPKI-022.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures active hierarchy certificates whose AIA publication references lack a matching approved publication record. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "A location listed in a certificate is not proof of reachability.",
+    "remediation_steps": [
+      "Reconcile publication records and confirm certificate distribution through existing PKI monitoring.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare authority information access publication evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-023",
+    "title": "Revocation publication freshness",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-023.reviewed_count",
+      "OwnerReview:ADS-RPKI-023.exception_count",
+      "OwnerReview:ADS-RPKI-023.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures relied-upon CRLs past nextUpdate at snapshot UTC without a current authorized replacement. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Evaluate base and delta CRL relationships separately.",
+    "remediation_steps": [
+      "Investigate publication or distribution delay and restore the approved CRL publication schedule.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare revocation publication freshness evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-024",
+    "title": "Certificate template validity",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-024.reviewed_count",
+      "OwnerReview:ADS-RPKI-024.exception_count",
+      "OwnerReview:ADS-RPKI-024.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures active certificate profiles whose validity exceeds the owner-approved maximum for their purpose. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Shorter validity increases issuance traffic and outage sensitivity.",
+    "remediation_steps": [
+      "Revise the approved lifetime and pilot renewal capacity before publication.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare certificate template validity evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-025",
+    "title": "RSA issuance key size",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-025.reviewed_count",
+      "OwnerReview:ADS-RPKI-025.exception_count",
+      "OwnerReview:ADS-RPKI-025.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures active RSA profiles permitting keys below 2048 bits outside a current exception. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "The threshold applies to RSA keys only.",
+    "remediation_steps": [
+      "Stage a higher RSA minimum and validate enrollment hardware.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare rsa issuance key size evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-026",
+    "title": "Certificate signing algorithm",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-026.reviewed_count",
+      "OwnerReview:ADS-RPKI-026.exception_count",
+      "OwnerReview:ADS-RPKI-026.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures newly issued in-scope production certificates using a SHA-1 signature outside an approved transition. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Historical signatures and SHA-1 display thumbprints are separate from signature algorithms.",
+    "remediation_steps": [
+      "Migrate signing profiles and verify certificate path validation on supported clients.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare certificate signing algorithm evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-027",
+    "title": "Issuance manager approval",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-027.reviewed_count",
+      "OwnerReview:ADS-RPKI-027.exception_count",
+      "OwnerReview:ADS-RPKI-027.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures profiles subject to dual control whose effective issuance policy omits required manager approval. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Autoenrollment and unattended workflows may wait for approval.",
+    "remediation_steps": [
+      "Restore the approval workflow and verify staffing coverage.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare issuance manager approval evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-028",
+    "title": "Authorized issuance signatures",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-028.reviewed_count",
+      "OwnerReview:ADS-RPKI-028.exception_count",
+      "OwnerReview:ADS-RPKI-028.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures profiles that require countersignature where the configured authorized signature count is below policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Existing enrollment agents may need renewed signing credentials.",
+    "remediation_steps": [
+      "Set the signature requirement according to the purpose-specific authorization policy.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare authorized issuance signatures evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-029",
+    "title": "Broad enrollment approval",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-029.reviewed_count",
+      "OwnerReview:ADS-RPKI-029.exception_count",
+      "OwnerReview:ADS-RPKI-029.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures profiles approved only for restricted enrollment with wider effective enrollment eligibility in the review. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Broad enrollment is expected for some machine authentication profiles.",
+    "remediation_steps": [
+      "Restrict eligibility to the documented enrollment audience and pilot renewal.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare broad enrollment approval evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-030",
+    "title": "Issuance policy OID ownership",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-030.reviewed_count",
+      "OwnerReview:ADS-RPKI-030.exception_count",
+      "OwnerReview:ADS-RPKI-030.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures production issuance policy OIDs lacking a unique approved policy statement and accountable custodian. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "A single policy identifier can intentionally span several approved templates.",
+    "remediation_steps": [
+      "Assign a custodian and reconcile the policy identifier with issuance documentation.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare issuance policy oid ownership evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RPKI-031",
+    "title": "Retired CA trust review",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RPKI-031.reviewed_count",
+      "OwnerReview:ADS-RPKI-031.exception_count",
+      "OwnerReview:ADS-RPKI-031.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected PKI scope and policy version. The exception count measures retired issuing authorities retained in NTAuth without an approved historical-validation or migration justification. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Apply the approved exception scope and its expiry at the snapshot time.",
+    "impact_of_fix": "Retirement by itself does not invalidate already issued certificates.",
+    "remediation_steps": [
+      "Document remaining certificate dependencies before changing retained trust.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare retired ca trust review evidence to the prior approved review. Correlate unexpected changes with PKI change tickets and available issuance or configuration audit records.",
+    "references": [
+      "Local PKI certification practice statement and approved inventory policy"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-001",
+    "title": "Domain root delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-001.reviewed_count",
+      "OwnerReview:ADS-RACL-001.exception_count",
+      "OwnerReview:ADS-RACL-001.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed domain naming-context root whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the domain root permissions.",
+    "remediation_steps": [
+      "Reconcile the domain naming-context root delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile domain root delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-002",
+    "title": "AdminSDHolder delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-002.reviewed_count",
+      "OwnerReview:ADS-RACL-002.exception_count",
+      "OwnerReview:ADS-RACL-002.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed AdminSDHolder security descriptor whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the adminsdholder permissions.",
+    "remediation_steps": [
+      "Reconcile the AdminSDHolder security descriptor delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile adminsdholder delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-003",
+    "title": "Privileged identity delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-003.reviewed_count",
+      "OwnerReview:ADS-RACL-003.exception_count",
+      "OwnerReview:ADS-RACL-003.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed designated privileged user and group objects whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the privileged identity permissions.",
+    "remediation_steps": [
+      "Reconcile the designated privileged user and group objects delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile privileged identity delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-004",
+    "title": "Domain controller object delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-004.reviewed_count",
+      "OwnerReview:ADS-RACL-004.exception_count",
+      "OwnerReview:ADS-RACL-004.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed domain controller computer objects whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the domain controller object permissions.",
+    "remediation_steps": [
+      "Reconcile the domain controller computer objects delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile domain controller object delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-005",
+    "title": "Domain Controllers OU delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-005.reviewed_count",
+      "OwnerReview:ADS-RACL-005.exception_count",
+      "OwnerReview:ADS-RACL-005.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed Domain Controllers organizational unit whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the domain controllers ou permissions.",
+    "remediation_steps": [
+      "Reconcile the Domain Controllers organizational unit delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile domain controllers ou delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-006",
+    "title": "Organizational unit delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-006.reviewed_count",
+      "OwnerReview:ADS-RACL-006.exception_count",
+      "OwnerReview:ADS-RACL-006.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed delegated organizational units whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the organizational unit permissions.",
+    "remediation_steps": [
+      "Reconcile the delegated organizational units delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile organizational unit delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-007",
+    "title": "Group Policy object delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-007.reviewed_count",
+      "OwnerReview:ADS-RACL-007.exception_count",
+      "OwnerReview:ADS-RACL-007.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed Group Policy container objects whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the group policy object permissions.",
+    "remediation_steps": [
+      "Reconcile the Group Policy container objects delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile group policy object delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-008",
+    "title": "Configuration partition delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-008.reviewed_count",
+      "OwnerReview:ADS-RACL-008.exception_count",
+      "OwnerReview:ADS-RACL-008.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed configuration naming-context root whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the configuration partition permissions.",
+    "remediation_steps": [
+      "Reconcile the configuration naming-context root delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile configuration partition delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-009",
+    "title": "Schema partition delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-009.reviewed_count",
+      "OwnerReview:ADS-RACL-009.exception_count",
+      "OwnerReview:ADS-RACL-009.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed schema naming-context root whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the schema partition permissions.",
+    "remediation_steps": [
+      "Reconcile the schema naming-context root delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile schema partition delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-010",
+    "title": "Certificate services directory delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-010.reviewed_count",
+      "OwnerReview:ADS-RACL-010.exception_count",
+      "OwnerReview:ADS-RACL-010.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed PKI directory objects whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the certificate services directory permissions.",
+    "remediation_steps": [
+      "Reconcile the PKI directory objects delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile certificate services directory delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-011",
+    "title": "DNS zone delegation baseline",
+    "category": "ACL and delegation",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-011.reviewed_count",
+      "OwnerReview:ADS-RACL-011.exception_count",
+      "OwnerReview:ADS-RACL-011.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures reviewed directory-integrated DNS zones and MicrosoftDNS containers whose effective administrative delegation differs from the owner's approved baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "Confirm equivalent inherited permissions, approved role nesting and time-limited exceptions before counting a deviation.",
+    "impact_of_fix": "A delegated management or recovery workflow may depend on the dns zone permissions.",
+    "remediation_steps": [
+      "Reconcile the directory-integrated DNS zones and MicrosoftDNS containers delegation baseline with the service owner before adjusting permissions.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile dns zone delegation baseline exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-012",
+    "title": "Full object control",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-012.reviewed_count",
+      "OwnerReview:ADS-RACL-012.exception_count",
+      "OwnerReview:ADS-RACL-012.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures effective full-control assignments outside the approved role scope. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Require object-owner approval for retained full control.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile full object control exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-013",
+    "title": "General property administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-013.reviewed_count",
+      "OwnerReview:ADS-RACL-013.exception_count",
+      "OwnerReview:ADS-RACL-013.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures general write assignments exceeding the property administrator's documented role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Replace broad grants with the approved scope after validating provisioning.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile general property administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-014",
+    "title": "Permission administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-014.reviewed_count",
+      "OwnerReview:ADS-RACL-014.exception_count",
+      "OwnerReview:ADS-RACL-014.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures grants permitting ACL administration outside the designated security custodian role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review ACL administrator ownership and restore the approved delegation.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile permission administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-015",
+    "title": "Ownership transfer",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-015.reviewed_count",
+      "OwnerReview:ADS-RACL-015.exception_count",
+      "OwnerReview:ADS-RACL-015.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures ownership administration assignments beyond approved custodians. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Validate emergency access arrangements before adjusting ownership delegation.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile ownership transfer exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-016",
+    "title": "Extended right administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-016.reviewed_count",
+      "OwnerReview:ADS-RACL-016.exception_count",
+      "OwnerReview:ADS-RACL-016.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures unrestricted extended-right assignments where only named operations were approved. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review service dependencies and narrow the approved role.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile extended right administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-017",
+    "title": "Credential reset delegation",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-017.reviewed_count",
+      "OwnerReview:ADS-RACL-017.exception_count",
+      "OwnerReview:ADS-RACL-017.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures credential reset authority outside the approved help-desk scope. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Limit the reset role to the populations it supports.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile credential reset delegation exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-018",
+    "title": "Membership administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-018.reviewed_count",
+      "OwnerReview:ADS-RACL-018.exception_count",
+      "OwnerReview:ADS-RACL-018.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures membership administration or self-membership authorizations outside approved group governance. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Reconcile membership management with the group's accountable owner.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile membership administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-019",
+    "title": "Service identity registration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-019.reviewed_count",
+      "OwnerReview:ADS-RACL-019.exception_count",
+      "OwnerReview:ADS-RACL-019.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures service identity registration delegation outside the service provisioning role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Align service registration rights with documented provisioning assignments.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile service identity registration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-020",
+    "title": "Account control administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-020.reviewed_count",
+      "OwnerReview:ADS-RACL-020.exception_count",
+      "OwnerReview:ADS-RACL-020.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures account control flag maintenance delegated outside approved lifecycle roles. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Constrain lifecycle administration to the approved populations.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile account control administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-021",
+    "title": "Logon script assignment",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-021.reviewed_count",
+      "OwnerReview:ADS-RACL-021.exception_count",
+      "OwnerReview:ADS-RACL-021.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures logon script maintenance grants outside the approved workstation policy role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review script ownership and approved publisher assignments.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile logon script assignment exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-022",
+    "title": "Group Policy linking",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-022.reviewed_count",
+      "OwnerReview:ADS-RACL-022.exception_count",
+      "OwnerReview:ADS-RACL-022.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures policy linking assignments outside the approved OU policy owner role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Restore link-management delegation after reviewing site and OU owners.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile group policy linking exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-023",
+    "title": "Delegation policy administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-023.reviewed_count",
+      "OwnerReview:ADS-RACL-023.exception_count",
+      "OwnerReview:ADS-RACL-023.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures resource delegation policy editors outside the approved service identity governance role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review who maintains service delegation and confirm application dependencies.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile delegation policy administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-024",
+    "title": "Key trust administration",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-024.reviewed_count",
+      "OwnerReview:ADS-RACL-024.exception_count",
+      "OwnerReview:ADS-RACL-024.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures key trust credential administration outside documented device registration or identity management roles. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review registration workflows before adjusting key trust administration.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile key trust administration exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-025",
+    "title": "Local administrator password access",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-025.reviewed_count",
+      "OwnerReview:ADS-RACL-025.exception_count",
+      "OwnerReview:ADS-RACL-025.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures credential retrieval authorizations beyond the approved LAPS support role. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review recovery and break-glass coverage before narrowing approved access.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile local administrator password access exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-026",
+    "title": "Managed service credential access",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-026.reviewed_count",
+      "OwnerReview:ADS-RACL-026.exception_count",
+      "OwnerReview:ADS-RACL-026.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures managed service credential retrieval approvals beyond the workload's approved operating identity scope. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Coordinate membership changes with workload owners and service maintenance.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile managed service credential access exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-027",
+    "title": "Child object creation",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-027.reviewed_count",
+      "OwnerReview:ADS-RACL-027.exception_count",
+      "OwnerReview:ADS-RACL-027.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures creation delegations beyond approved child types or outside the intended organizational unit scope. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Restrict delegated provisioning to the approved child types and locations.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile child object creation exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-028",
+    "title": "Replication permission governance",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-028.reviewed_count",
+      "OwnerReview:ADS-RACL-028.exception_count",
+      "OwnerReview:ADS-RACL-028.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures replication permission assignments inconsistent with approved DC or synchronization service roles. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Confirm current synchronization and disaster recovery dependencies before changing the grants.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile replication permission governance exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-029",
+    "title": "Protected object ownership",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-029.reviewed_count",
+      "OwnerReview:ADS-RACL-029.exception_count",
+      "OwnerReview:ADS-RACL-029.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures designated sensitive objects whose effective owner is outside the approved custodian set. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Confirm a replacement custodian and restore documented ownership.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile protected object ownership exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-030",
+    "title": "Inheritance exceptions",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-030.reviewed_count",
+      "OwnerReview:ADS-RACL-030.exception_count",
+      "OwnerReview:ADS-RACL-030.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures sensitive objects with inheritance behavior contrary to the approved object-class baseline. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Review intentional protected-object exceptions before correcting inheritance.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile inheritance exceptions exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-031",
+    "title": "Broad trustee grants",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-031.reviewed_count",
+      "OwnerReview:ADS-RACL-031.exception_count",
+      "OwnerReview:ADS-RACL-031.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures explicit grants to broad built-in trustee classes outside their approved role or scope. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Validate workloads relying on the grant and stage narrower replacements.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile broad trustee grants exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RACL-032",
+    "title": "Joiner-created computer custody",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "OwnerReview:ADS-RACL-032.reviewed_count",
+      "OwnerReview:ADS-RACL-032.exception_count",
+      "OwnerReview:ADS-RACL-032.provenance"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the accountable owner's dated local review for the selected directory scope and policy version. The exception count measures user-provisioned computers with residual creator custody contrary to join policy. Require a current reviewer, positive reviewed count, complete scope, and 0 <= exception_count <= reviewed_count. Missing, stale, inapplicable or partial evidence gives NOT_EVALUATED. Malformed counts give ERROR. Positive exception count gives FAIL, otherwise PASS.",
+    "false_positive_notes": "The review must resolve effective scope, denials, inherited permissions and valid delegated service roles. An individual allow entry is insufficient.",
+    "impact_of_fix": "Changing approved or inherited access can interrupt the associated workflow. Test with its service owner and retain an administrative recovery path.",
+    "remediation_steps": [
+      "Reconcile device ownership after provisioning with the endpoint administration team.",
+      "Repeat the scoped owner review after the change and reconcile the exception count."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Have directory administrators reconcile joiner-created computer custody exceptions with directory change audit records and the approved delegation change log.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  }
+]

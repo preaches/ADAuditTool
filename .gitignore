@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+build/
+dist/
+wheelhouse/
+.venv/
+ADSentinel_*/
+*.spec.bak
+snapshot.json
+report.json
+report.html
+adsentinel.log
+.pytest_cache/

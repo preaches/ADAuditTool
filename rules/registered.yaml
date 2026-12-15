@@ -1,0 +1,4352 @@
+[
+  {
+    "id": "ADS-ACC-001",
+    "title": "Accounts that may have an empty password",
+    "category": "Account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": "(userAccountControl:1.2.840.113556.1.4.803:=32)",
+    "logic": "Enabled accounts with PASSWD_NOTREQD (0x20). They may exist with no password.",
+    "false_positive_notes": "The flag only permits an empty password; it does not prove one is set.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Clear the flag and set a strong password; verify none are used by legacy software."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:S-PwdNotRequired"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-002",
+    "title": "Privileged accounts with non-expiring passwords",
+    "category": "Account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled Tier 0 users with DONT_EXPIRE_PASSWORD (0x10000).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the flag for interactive admin accounts.",
+      "Use gMSA for services, or a documented rotation process."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:S-PwdNeverExpires"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-003",
+    "title": "Stale enabled user accounts",
+    "category": "Account hygiene",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:lastLogonTimestamp"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled users with no logon for 180+ days (lastLogonTimestamp, accurate to about 14 days) and created more than 180 days ago.",
+    "false_positive_notes": "Seasonal, emergency and service accounts can look inactive.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Disable accounts after review, then delete after a retention period."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-004",
+    "title": "Computer accounts with an old machine password",
+    "category": "Account hygiene",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:pwdLastSet"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled non-DC computers whose password is older than 90 days. Windows rotates it every 30 days by default.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Review and disable or remove abandoned computers.",
+      "Check that automatic machine password change is not disabled by policy."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-005",
+    "title": "SID history present",
+    "category": "Account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:sIDHistory"
+    ],
+    "ldap_filter": null,
+    "logic": "Accounts with sIDHistory. FAIL if it contains a privileged or well-known administrative RID (500, 512, 516, 518, 519), WARNING otherwise.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove SID history after migrations are complete.",
+      "For privileged SIDs investigate immediately: this is a known persistence technique."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4765 / 4766 (SID history added).",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1134.005"
+    ],
+    "equivalent_in": [
+      "PingCastle:S-SIDHistory",
+      "ANSSI:vuln3_sidhistory_present"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-006",
+    "title": "Credential-looking text in description or info",
+    "category": "Account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:description",
+      "LDAP:info"
+    ],
+    "ldap_filter": null,
+    "logic": "Objects whose description or info attribute matches 'password=...' style text. Only the object name is reported, never the text.",
+    "false_positive_notes": "Text like 'password reset by helpdesk' may match without containing a secret.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the text, rotate the credential, and search for related exposure."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1552"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-007",
+    "title": "Privileged accounts that can be delegated",
+    "category": "Account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled Tier 0 users without 'Account is sensitive and cannot be delegated' (userAccountControl bit 0x100000).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Accounts used for delegated scenarios will stop being delegated.",
+    "remediation_steps": [
+      "Set the flag on all Tier 0 accounts, or add them to Protected Users."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1558"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-008",
+    "title": "Orphaned adminCount=1 accounts",
+    "category": "Account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:adminCount"
+    ],
+    "ldap_filter": null,
+    "logic": "Users with adminCount=1 that are no longer members of any enumerated Tier 0 group. They keep a locked-down ACL from AdminSDHolder and may hide old privilege.",
+    "false_positive_notes": "Members of groups outside the enumerated set (for example Exchange) can appear.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Reset adminCount to 0 and re-enable ACL inheritance after confirming the account is no longer privileged."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-009",
+    "title": "Privileged accounts missing from Protected Users",
+    "category": "Account hygiene",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:memberOf"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled Tier 0 users that are not members of Protected Users (domain level 2012 R2+).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Protected Users disables NTLM, DES/RC4 and delegation for the account.",
+    "remediation_steps": [
+      "Add admin accounts to Protected Users after testing; do not add service accounts."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group"
+    ],
+    "mitre_attack": [
+      "T1558"
+    ],
+    "equivalent_in": [
+      "PingCastle:P-ProtectedUsers",
+      "ANSSI:vuln3_protected_users"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-010",
+    "title": "Hidden privilege through primaryGroupID",
+    "category": "Account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:primaryGroupID"
+    ],
+    "ldap_filter": null,
+    "logic": "Users whose primaryGroupID is 512, 518 or 519. Primary group membership is not listed in the group's member attribute and is often missed by reviews.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set primaryGroupID back to 513 and add the account to the group explicitly if needed."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1098"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-011",
+    "title": "Built-in Administrator password age",
+    "category": "Account hygiene",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:pwdLastSet"
+    ],
+    "ldap_filter": null,
+    "logic": "The RID 500 account is enabled and its password is older than 365 days.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Rotate its password, or disable it and use named admin accounts; store the credential in a vault or LAPS-style process."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-012",
+    "title": "Guest account enabled",
+    "category": "Account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": null,
+    "logic": "The built-in Guest account (RID 501) is enabled.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "None expected; nothing should depend on Guest.",
+    "remediation_steps": [
+      "Disable the Guest account (it is disabled by default)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.001"
+    ],
+    "equivalent_in": [
+      "PingCastle:A-Guest"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-013",
+    "title": "Readable password attributes (userPassword and similar)",
+    "category": "Account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:filter (userPassword=*)"
+    ],
+    "ldap_filter": null,
+    "logic": "Accounts with a value in userPassword, unixUserPassword, unicodePwd or msSFU30Password. Only existence is tested through the search filter; the value is never requested. Depending on dSHeuristics these attributes can hold a clear-text or weakly protected password that many users can read.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Legacy UNIX/NIS integrations that read the attribute stop working.",
+    "remediation_steps": [
+      "Clear the attribute on every listed account and reset the account password.",
+      "Find and fix the application or script that writes it."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1552"
+    ],
+    "equivalent_in": [
+      "PingCastle:A-UnixPwd"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACC-014",
+    "title": "Pre-created computer accounts with a predictable password",
+    "category": "Account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl",
+      "LDAP:lastLogonTimestamp"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled computer accounts with PASSWD_NOTREQD that have never logged on. Accounts created as 'pre-Windows 2000 compatible' get a password equal to the lower-case computer name, which anyone can use to obtain a TGT. Other computers with PASSWD_NOTREQD are a WARNING.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "A machine that is still meant to join with this account needs re-staging.",
+    "remediation_steps": [
+      "Reset the computer account (Reset Account in ADUC) or delete unused pre-created accounts.",
+      "Stop pre-staging with the pre-Windows 2000 option."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://www.trustedsec.com/blog/diving-into-pre-created-computer-accounts"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-001",
+    "title": "Principals with DCSync rights",
+    "category": "ACL and delegation",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "Principals outside the expected set that hold both 'Replicating Directory Changes' and 'Replicating Directory Changes All' on the domain root (directly, or through all-extended-rights / full control). FAIL if both, WARNING if only one. Parsed from the domain root DACL; nothing is replicated.",
+    "false_positive_notes": "MSOL_* / AAD_* accounts and some backup or migration tools legitimately hold the rights.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the replication rights from the listed principals.",
+      "For Entra Connect sync accounts keep the rights but treat the server as Tier 0."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4662 with the replication GUIDs from non-DC accounts; 4929/4928.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/adschema/control-access-rights"
+    ],
+    "mitre_attack": [
+      "T1003.006"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION",
+      "BloodHound:DCSync edge"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-002",
+    "title": "Dangerous rights on sensitive objects",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "Allow ACEs granting GenericAll, WriteDacl, WriteOwner, GenericWrite, AllExtendedRights or write-members on the domain root, AdminSDHolder, the Domain Controllers OU or Tier 0 groups, to principals other than SYSTEM, Administrators, Domain Admins, Enterprise Admins and Enterprise DCs. Deny ACEs and effective rights through group nesting are not computed.",
+    "false_positive_notes": "Exchange, Entra Connect and delegation tools may add legitimate ACEs; verify each.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the ACE. Check change history for who added it and when.",
+      "For AdminSDHolder fix the ACL here; SDProp copies it to protected objects hourly."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Events 5136 (needs auditing of Directory Service Changes) and 4662.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/adschema/control-access-rights"
+    ],
+    "mitre_attack": [
+      "T1222.001",
+      "T1098"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION",
+      "PurpleKnight:NEEDS_VERIFICATION",
+      "BloodHound:GenericAll/WriteDacl edges"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-003",
+    "title": "Unexpected owner on sensitive objects",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "The owner of the domain root, AdminSDHolder, the Domain Controllers OU or a Tier 0 group is not Administrators, Domain Admins, Enterprise Admins or SYSTEM. An owner can always rewrite the DACL.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set the owner to Domain Admins or Administrators."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/adschema/control-access-rights"
+    ],
+    "mitre_attack": [
+      "T1222.001"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-004",
+    "title": "GPO edit rights for non-Tier 0 principals",
+    "category": "ACL and delegation",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor of groupPolicyContainer",
+      "LDAP:gPLink"
+    ],
+    "ldap_filter": null,
+    "logic": "Principals outside Tier 0 with GenericAll, GenericWrite, WriteDacl or WriteOwner on a Group Policy object, or owning it. FAIL when the GPO is linked to the domain root, the Domain Controllers OU or an OU holding Tier 0 objects (code execution on DCs or as Tier 0); otherwise WARNING. The SYSVOL file permissions are not compared.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the edit rights; delegate GPO editing only to Tier 0 or to a GPO admin group that only edits GPOs linked below Tier 0.",
+      "Check the GPO's SYSVOL folder permissions as well."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 5136 on groupPolicyContainer objects; versionNumber changes.",
+    "references": [
+      "https://bloodhound.specterops.io/resources/edges/overview"
+    ],
+    "mitre_attack": [
+      "T1484.001"
+    ],
+    "equivalent_in": [
+      "BloodHound:GPLink + GenericWrite"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-005",
+    "title": "Control over Tier 0 accounts",
+    "category": "ACL and delegation",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor of Tier 0 members"
+    ],
+    "ldap_filter": null,
+    "logic": "Principals outside Tier 0 that own a Tier 0 account or hold GenericAll, GenericWrite, WriteDacl, WriteOwner, ForceChangePassword, or write access to msDS-KeyCredentialLink or servicePrincipalName on it. Each is a one-step path to Tier 0. Group nesting and deny entries are not resolved.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the ACE; for accounts protected by AdminSDHolder fix AdminSDHolder too.",
+      "Investigate when and by whom the ACE was added (event 5136)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Events 4724 (password reset), 5136, 4738 on Tier 0 accounts.",
+    "references": [
+      "https://bloodhound.specterops.io/resources/edges/overview"
+    ],
+    "mitre_attack": [
+      "T1098",
+      "T1556"
+    ],
+    "equivalent_in": [
+      "BloodHound:GenericAll/ForceChangePassword/AddKeyCredentialLink edges"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-006",
+    "title": "Control over domain controller computer objects",
+    "category": "ACL and delegation",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor of DC computer objects"
+    ],
+    "ldap_filter": null,
+    "logic": "Principals outside Tier 0 that own a DC computer object or can write to it (GenericAll/GenericWrite/WriteDacl/WriteOwner, msDS-KeyCredentialLink, msDS-AllowedToActOnBehalfOfOtherIdentity). Any of these gives SYSTEM on the DC via shadow credentials or resource-based constrained delegation.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the ACE and reset ownership of the DC object to Domain Admins.",
+      "Remove any msDS-KeyCredentialLink or RBCD value that was not set by you."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 5136 on DC objects for msDS-KeyCredentialLink and msDS-AllowedToAct....",
+    "references": [
+      "https://bloodhound.specterops.io/resources/edges/overview"
+    ],
+    "mitre_attack": [
+      "T1098",
+      "T1550.003"
+    ],
+    "equivalent_in": [
+      "BloodHound:AddKeyCredentialLink / WriteAccountRestrictions"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-007",
+    "title": "dMSA creation rights (BadSuccessor)",
+    "category": "ACL and delegation",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor of organizationalUnit"
+    ],
+    "ldap_filter": null,
+    "logic": "With at least one Windows Server 2025 DC, a principal that can create a delegated managed service account (dMSA) in any OU can link it to any account, including Domain Admins, and obtain its privileges. FAIL for non-Tier 0 principals with CreateChild (all classes or dMSA), GenericAll, WriteDacl or WriteOwner on an OU. Without a 2025 DC the same rights are a WARNING (they become exploitable once one is added).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove CreateChild / GenericAll / WriteDacl / WriteOwner on OUs from non-admins.",
+      "Install the Microsoft fix for CVE-2025-53779 on every Windows Server 2025 DC."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 5137 for msDS-DelegatedManagedServiceAccount objects; 5136 on msDS-ManagedAccountPrecededByLink.",
+    "references": [
+      "https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory"
+    ],
+    "mitre_attack": [
+      "T1098",
+      "T1134"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-ACL-008",
+    "title": "Broad groups with write access to OUs",
+    "category": "ACL and delegation",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor of organizationalUnit"
+    ],
+    "ldap_filter": null,
+    "logic": "Everyone, Authenticated Users, Domain Users, Domain Computers or Users hold GenericAll, GenericWrite, WriteDacl, WriteOwner or unrestricted CreateChild on an OU. Everyone in the domain can then take over or plant objects in that OU.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the ACE from the OU (and from the parent it is inherited from)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://bloodhound.specterops.io/resources/edges/overview"
+    ],
+    "mitre_attack": [
+      "T1222.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-COMP-001",
+    "title": "Active computers on unsupported Windows versions",
+    "category": "Computers and operating systems",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:operatingSystem",
+      "LDAP:lastLogonTimestamp"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled computers that logged on in the last 90 days and run an operating system that no longer gets security updates (XP, Vista, 7, 8.x, Server 2003-2012 R2). Windows 10 outside LTSC is a WARNING (only paid Extended Security Updates keep it patched). The OS string in AD is self-reported by the computer.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Upgrade or isolate the listed systems; if they must stay, put them in a segmented network without Tier 0 logons and confirm ESU coverage."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/lifecycle/products/"
+    ],
+    "mitre_attack": [
+      "T1210"
+    ],
+    "equivalent_in": [
+      "PingCastle:S-OS-*"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-001",
+    "title": "NTLM compatibility level",
+    "category": "Domain controller hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Lsa\\LmCompatibilityLevel"
+    ],
+    "ldap_filter": null,
+    "logic": "LmCompatibilityLevel below 3 is FAIL (LM/NTLMv1 responses accepted); 3 or 4 is WARNING; 5 (NTLMv2 only) passes. Missing value means the OS default.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Old clients and NAS devices may fail to authenticate.",
+    "remediation_steps": [
+      "Set 'Network security: LAN Manager authentication level' to 5 after auditing NTLM use."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-002",
+    "title": "LM hash storage",
+    "category": "Domain controller hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Lsa\\NoLMHash"
+    ],
+    "ldap_filter": null,
+    "logic": "NoLMHash is 0, so LM hashes of new passwords are stored.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set 'Do not store LAN Manager hash value on next password change' to Enabled."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1003"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-003",
+    "title": "WDigest clear-text credentials",
+    "category": "Domain controller hardening",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:WDigest\\UseLogonCredential"
+    ],
+    "ldap_filter": null,
+    "logic": "UseLogonCredential is 1, so clear-text passwords are kept in LSASS memory.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set UseLogonCredential to 0 (or delete it) via GPO."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1003.001"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-004",
+    "title": "LSA protection (RunAsPPL)",
+    "category": "Domain controller hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Lsa\\RunAsPPL"
+    ],
+    "ldap_filter": null,
+    "logic": "RunAsPPL is not 1 or 2, so LSASS runs without Protected Process Light.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Unsigned authentication plug-ins stop loading.",
+    "remediation_steps": [
+      "Enable 'Configure LSASS to run as a protected process' and reboot."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"
+    ],
+    "mitre_attack": [
+      "T1003.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-005",
+    "title": "LDAP signing requirement",
+    "category": "Domain controller hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:NTDS\\Parameters\\LDAPServerIntegrity"
+    ],
+    "ldap_filter": null,
+    "logic": "LDAPServerIntegrity is below 2 on the DC, so unsigned LDAP binds are accepted.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Clients that use unsigned simple binds will fail.",
+    "remediation_steps": [
+      "Set 'Domain controller: LDAP server signing requirements' to Require signing.",
+      "Audit with event 2889 first."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server"
+    ],
+    "mitre_attack": [
+      "T1557"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-006",
+    "title": "LDAP channel binding",
+    "category": "Domain controller hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:NTDS\\Parameters\\LdapEnforceChannelBinding"
+    ],
+    "ldap_filter": null,
+    "logic": "LdapEnforceChannelBinding is 0 or missing (FAIL) or 1 (WARNING, when supported).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set channel binding to Always (2) after reviewing event 3039/3040."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://support.microsoft.com/en-us/topic/use-the-ldapenforcechannelbinding-registry-entry-to-make-ldap-authentication-over-ssl-tls-more-secure-e9ecfa27-5e57-8519-6ba3-d2c06b21812e"
+    ],
+    "mitre_attack": [
+      "T1557"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-007",
+    "title": "Netlogon secure channel enforcement (Zerologon)",
+    "category": "Domain controller hardening",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Netlogon\\Parameters\\FullSecureChannelProtection"
+    ],
+    "ldap_filter": null,
+    "logic": "FullSecureChannelProtection is 0. Current updates enforce it regardless of the value; an explicit 0 indicates a deliberate or legacy weakening (CVE-2020-1472).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Delete the value or set it to 1; install current security updates."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://support.microsoft.com/en-us/topic/how-to-manage-the-changes-in-netlogon-secure-channel-connections-associated-with-cve-2020-1472-f7e8cc17-0309-1d6a-304e-5ba73cd1a11e"
+    ],
+    "mitre_attack": [
+      "T1210"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-008",
+    "title": "SMB signing required on the DC",
+    "category": "Domain controller hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:LanmanServer\\Parameters\\RequireSecuritySignature"
+    ],
+    "ldap_filter": null,
+    "logic": "RequireSecuritySignature is not 1 for the SMB server.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Very old SMB clients cannot connect.",
+    "remediation_steps": [
+      "Enable 'Microsoft network server: Digitally sign communications (always)'."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-009",
+    "title": "SMBv1 server enabled",
+    "category": "Domain controller hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:LanmanServer\\Parameters\\SMB1"
+    ],
+    "ldap_filter": null,
+    "logic": "The SMB1 value is 1. A missing value means the OS default, which cannot be derived here (NOT_EVALUATED).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "SMB1-only devices lose access.",
+    "remediation_steps": [
+      "Remove the SMB1 feature: Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3"
+    ],
+    "mitre_attack": [
+      "T1210"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-010",
+    "title": "Anonymous enumeration restrictions",
+    "category": "Domain controller hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Lsa\\RestrictAnonymousSAM",
+      "Registry:Lsa\\EveryoneIncludesAnonymous"
+    ],
+    "ldap_filter": null,
+    "logic": "RestrictAnonymousSAM is 0 or EveryoneIncludesAnonymous is 1 (FAIL); RestrictAnonymous is 0 (WARNING).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Enable the matching 'Network access' security options."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1087"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-011",
+    "title": "Print Spooler on the domain controller",
+    "category": "Domain controller hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Services\\Spooler\\Start"
+    ],
+    "ldap_filter": null,
+    "logic": "The Spooler service start type is not Disabled (4). Microsoft recommends disabling it on DCs (PrintNightmare, coercion attacks).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Stop and disable the Print Spooler service on all DCs."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34527"
+    ],
+    "mitre_attack": [
+      "T1210",
+      "T1187"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-012",
+    "title": "Strong certificate binding on the KDC",
+    "category": "Domain controller hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Kdc\\StrongCertificateBindingEnforcement"
+    ],
+    "ldap_filter": null,
+    "logic": "StrongCertificateBindingEnforcement below 2. Behaviour on fully updated builds should be confirmed (NEEDS_VERIFICATION).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set StrongCertificateBindingEnforcement to 2 after reviewing KDC events 39-41."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-013",
+    "title": "DSRM administrator logon behaviour",
+    "category": "Domain controller hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Lsa\\DsrmAdminLogonBehavior"
+    ],
+    "ldap_filter": null,
+    "logic": "DsrmAdminLogonBehavior is 2, letting the DSRM administrator log on while AD runs (a persistence technique); 1 is WARNING.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Delete the value or set it to 0."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1098"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-014",
+    "title": "Unexpected LSA authentication or notification packages",
+    "category": "Domain controller hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Lsa\\Security Packages",
+      "Registry:Lsa\\Notification Packages"
+    ],
+    "ldap_filter": null,
+    "logic": "Packages beyond the known defaults can indicate password filters or credential theft modules. The default list is NEEDS_VERIFICATION per OS build; review matches.",
+    "false_positive_notes": "Legitimate password filters (for example banned-password tools) appear here.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Verify each listed DLL against change records; remove unknown ones."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1556.002",
+      "T1547.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DC-015",
+    "title": "LLMNR enabled",
+    "category": "Domain controller hardening",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Registry:Policies\\DNSClient\\EnableMulticast"
+    ],
+    "ldap_filter": null,
+    "logic": "The DNSClient policy EnableMulticast is not 0, so LLMNR can be abused for name-poisoning on the DC network.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Disable multicast name resolution by GPO."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-001",
+    "title": "MachineAccountQuota is above zero",
+    "category": "Domain configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:ms-DS-MachineAccountQuota"
+    ],
+    "ldap_filter": null,
+    "logic": "ms-DS-MachineAccountQuota > 0 lets any authenticated user create computer accounts, a building block for RBCD, relay and noPac-style attacks.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Help desk and imaging processes that join machines as ordinary users will fail.",
+    "remediation_steps": [
+      "Set ms-DS-MachineAccountQuota to 0 on the domain object.",
+      "Delegate computer joins to a dedicated group instead."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1136.001"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION",
+      "ANSSI:vuln4_user_accounts_machineaccountquota"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-002",
+    "title": "Domain functional level",
+    "category": "Domain configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-Behavior-Version"
+    ],
+    "ldap_filter": null,
+    "logic": "Domain functional level below 2012 R2 (6) is FAIL, below 2016 (7) is WARNING. Low levels block Protected Users, authentication policies and modern Kerberos protections.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Raise the functional level after all DCs run a supported OS.",
+      "The change is one-way for domain level; take a backup first."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-003",
+    "title": "Unsupported domain controller operating systems",
+    "category": "Domain configuration",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:operatingSystem"
+    ],
+    "ldap_filter": null,
+    "logic": "DCs running Windows Server 2012 R2 or older (FAIL: out of standard support). Windows Server 2016 is WARNING: its extended support ends in January 2027 (NEEDS_VERIFICATION of the exact date).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Promote DCs on a supported OS, demote and retire the old ones."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/lifecycle/products/"
+    ],
+    "mitre_attack": [
+      "T1210"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-004",
+    "title": "Minimum password length",
+    "category": "Domain configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:minPwdLength"
+    ],
+    "ldap_filter": null,
+    "logic": "Default domain policy minimum length below 12 is FAIL, below 14 WARNING. ADS-DOM-010 reviews fine-grained policies separately. Effective policy per user remains unknown.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Raise the minimum length to 14 or more and prefer passphrases."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1110"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-005",
+    "title": "Account lockout policy",
+    "category": "Domain configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:lockoutThreshold"
+    ],
+    "ldap_filter": null,
+    "logic": "Lockout threshold 0 (never locks) is FAIL; more than 10 attempts is WARNING.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Aggressive thresholds raise the risk of lockout-based denial of service.",
+    "remediation_steps": [
+      "Set a threshold between 5 and 10 with a lockout duration of 15+ minutes."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1110"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-006",
+    "title": "Password complexity and reversible encryption",
+    "category": "Domain configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:pwdProperties"
+    ],
+    "ldap_filter": null,
+    "logic": "Domain policy has complexity disabled (pwdProperties bit 0x1 clear) or reversible encryption enabled (bit 0x10 set).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Enable complexity (or a banned password list) and disable reversible encryption."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1110",
+      "T1003"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-007",
+    "title": "AD Recycle Bin",
+    "category": "Domain configuration",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-EnabledFeatureBL"
+    ],
+    "ldap_filter": null,
+    "logic": "The Recycle Bin optional feature is not enabled, so deleted objects cannot be restored with their attributes.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Enabling cannot be undone.",
+    "remediation_steps": [
+      "Enable the Recycle Bin (one-way). Requires forest level 2008 R2 or higher."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-#ad_recycle_bin"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-008",
+    "title": "Anonymous LDAP access allowed",
+    "category": "Domain configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:dSHeuristics"
+    ],
+    "ldap_filter": null,
+    "logic": "dSHeuristics position 7 is 2, which permits anonymous LDAP operations.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set the seventh dSHeuristics character to 0 (or clear the attribute)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/"
+    ],
+    "mitre_attack": [
+      "T1087.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-009",
+    "title": "Only one writable domain controller",
+    "category": "Domain configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": null,
+    "logic": "Fewer than two writable DCs means a single failure can take the domain down.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Add at least one more writable DC and test restore procedures."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-010",
+    "title": "Fine-grained password policies",
+    "category": "Domain configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-PasswordSettings"
+    ],
+    "ldap_filter": null,
+    "logic": "Password Settings Objects with reversible encryption (FAIL), or with a minimum length below 12, complexity off or no lockout (WARNING). Policies that apply to nobody are ignored. Which accounts each PSO covers is not resolved yet.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Correct the PSO settings, or remove PSOs that weaken the default domain policy."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-#fine_grained_pswd_policy_mgmt"
+    ],
+    "mitre_attack": [
+      "T1110"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DOM-011",
+    "title": "Operator groups excluded from AdminSDHolder",
+    "category": "Domain configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:dSHeuristics"
+    ],
+    "ldap_filter": null,
+    "logic": "Character 16 of dSHeuristics (dwAdminSDExMask) removes Account, Server, Print or Backup Operators from AdminSDHolder protection, so their ACLs can drift and be abused.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set the 16th character of dSHeuristics back to 0, then let SDProp run."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5"
+    ],
+    "mitre_attack": [
+      "T1098"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-GPO-001",
+    "title": "Group Policy Preferences passwords",
+    "category": "Group Policy and SYSVOL",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "SYSVOL:Policies\\*.xml"
+    ],
+    "ldap_filter": null,
+    "logic": "SYSVOL XML files with a non-empty cpassword attribute. The AES key is published by Microsoft, so any domain user can decrypt these values (MS14-025). The tool reports the file and line only.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the setting from the GPO, delete the XML value and change the exposed password.",
+      "Use LAPS for local administrator passwords."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "File access auditing on SYSVOL XML files.",
+    "references": [
+      "https://support.microsoft.com/en-us/topic/ms14-025-vulnerability-in-group-policy-preferences-could-allow-elevation-of-privilege-may-13-2014-60734e15-af79-26ca-ea53-8cd617073c30"
+    ],
+    "mitre_attack": [
+      "T1552.006"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-GPO-002",
+    "title": "Credential-looking lines in SYSVOL scripts",
+    "category": "Group Policy and SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "SYSVOL:scripts"
+    ],
+    "ldap_filter": null,
+    "logic": "Script and configuration files in SYSVOL with 'password=' style text, 'net use /user' with a password, or -AsPlainText. The text is not stored.",
+    "false_positive_notes": "Lines such as 'password=%1' or documentation text can match.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the credential, rotate it and use a vault or gMSA."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/powershell/"
+    ],
+    "mitre_attack": [
+      "T1552.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-GPO-003",
+    "title": "Dangerous user rights for broad groups",
+    "category": "Group Policy and SYSVOL",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "SYSVOL:GptTmpl.inf [Privilege Rights]"
+    ],
+    "ldap_filter": null,
+    "logic": "GPO security templates that grant powerful privileges (debug, backup, restore, load driver, take ownership, delegation, impersonation and similar) to Everyone, Authenticated Users, Users, Domain Users, Domain Computers or Guests.",
+    "false_positive_notes": "Only the principals written in the template are read; group nesting is not resolved.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Grant these rights only to named administrative groups, or remove the assignment."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/user-rights-assignment"
+    ],
+    "mitre_attack": [
+      "T1068",
+      "T1078.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-GPO-004",
+    "title": "Weak settings defined in GPO security templates",
+    "category": "Group Policy and SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "SYSVOL:GptTmpl.inf [System Access] [Registry Values]"
+    ],
+    "ldap_filter": null,
+    "logic": "Security templates that set reversible password encryption, no password complexity, a short minimum length, no lockout, an enabled guest account, LM/NTLMv1 authentication, stored LM hashes, disabled LDAP or SMB signing, or anonymous SID lookups. Only settings that a GPO defines are reported; which GPO wins is not evaluated.",
+    "false_positive_notes": "A weak setting in an unlinked or overridden GPO has no effect.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Correct the setting in the GPO, or remove the weaker GPO and set the value in the Default Domain Policy."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/security-policy-settings"
+    ],
+    "mitre_attack": [
+      "T1110",
+      "T1557.001",
+      "T1003"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-GPO-005",
+    "title": "Advanced audit policy for domain controllers",
+    "category": "Group Policy and SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "SYSVOL:audit.csv"
+    ],
+    "ldap_filter": null,
+    "logic": "Whether the advanced audit policy (audit.csv) of GPOs linked to the domain root or the Domain Controllers OU enables the subcategories that detection depends on: Kerberos tickets, credential validation, account and group changes, directory service access and changes, logons, sensitive privilege use, policy changes and process creation. Settings of several GPOs are combined; precedence between them is not evaluated.",
+    "false_positive_notes": "Audit policy set only through the legacy [Event Audit] section, a local policy or a tool outside Group Policy is not seen.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Enable the missing subcategories (success and failure where listed) in a GPO linked to the Domain Controllers OU.",
+      "Enable 'Force audit policy subcategory settings' so these settings override the legacy categories."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Events 4768, 4769, 4662, 5136 and 4728 only appear when the matching subcategory is enabled.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/audit-policy-recommendations"
+    ],
+    "mitre_attack": [
+      "T1562.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-001",
+    "title": "SMB signing not required",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: SMB2 negotiate"
+    ],
+    "ldap_filter": null,
+    "logic": "Reachable hosts whose SMB server does not require signing (SMB2 NEGOTIATE SecurityMode). Such hosts accept relayed NTLM authentication, for example from a coerced domain controller. Domain controllers are listed first.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Very old clients and some NAS devices without signing support lose access; throughput on high-speed links drops slightly.",
+    "remediation_steps": [
+      "Enable 'Microsoft network server: Digitally sign communications (always)' by GPO.",
+      "Windows 11 24H2 and Server 2025 require signing by default; older builds do not."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [
+      "NetExec:--gen-relay-list"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-002",
+    "title": "SMBv1 enabled on hosts",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: SMB1 negotiate"
+    ],
+    "ldap_filter": null,
+    "logic": "Hosts that accept the SMB1 dialect 'NT LM 0.12'. SMBv1 is the protocol behind EternalBlue-class worms and lacks modern integrity protection.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Devices that only speak SMB1 (old scanners, XP) can no longer connect.",
+    "remediation_steps": [
+      "Remove the SMB1 feature (Disable-WindowsOptionalFeature SMB1Protocol) or set SMB1=0."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3"
+    ],
+    "mitre_attack": [
+      "T1210"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-003",
+    "title": "Shares writable or readable by broad groups",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: NetShareEnum"
+    ],
+    "ldap_filter": null,
+    "logic": "Share-level permissions (NetShareEnum level 502) granting write or full control to Everyone, Authenticated Users, Domain Users or Users, or any access to Anonymous, are FAIL. Broad read-only access is WARNING: effective access also depends on NTFS permissions, which are not read.",
+    "false_positive_notes": "Share 'Everyone: Read' is the Windows default; the NTFS ACL usually restricts it.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Grant share access to the groups that need it; keep NTFS permissions least-privileged.",
+      "Look for scripts, backups and credentials on the listed shares."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview"
+    ],
+    "mitre_attack": [
+      "T1039",
+      "T1135"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-004",
+    "title": "Broad groups in local Administrators",
+    "category": "Servers and clients",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: NetLocalGroupGetMembers"
+    ],
+    "ldap_filter": null,
+    "logic": "Everyone, Authenticated Users, Domain Users, Domain Computers or Users is a member of the local Administrators group: every domain account is admin on that host and can dump the credentials of anyone who logs on there.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the group; manage local admins with a GPO (Restricted Groups / LUGS) and LAPS."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models"
+    ],
+    "mitre_attack": [
+      "T1078.002",
+      "T1021.002"
+    ],
+    "equivalent_in": [
+      "BloodHound:AdminTo"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-005",
+    "title": "Same domain principal is local admin on many hosts",
+    "category": "Servers and clients",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: NetLocalGroupGetMembers"
+    ],
+    "ldap_filter": null,
+    "logic": "A non-Tier 0 domain user or group that is a member of local Administrators on at least 10 hosts (or half of the readable hosts). One compromise of it gives lateral movement to all of them. WARNING for review.",
+    "false_positive_notes": "Helpdesk or deployment groups are expected on workstations; confirm their scope.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Split admin rights per tier and per host group; use LAPS for break-glass access."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+    ],
+    "mitre_attack": [
+      "T1021.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-006",
+    "title": "Tier 0 accounts logged on to lower-tier hosts",
+    "category": "Servers and clients",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: NetWkstaUserEnum"
+    ],
+    "ldap_filter": null,
+    "logic": "Tier 0 accounts (Domain Admins etc.) with a logon session on a server or workstation that is not a domain controller (NetWkstaUserEnum). Their credentials sit in LSASS of that host and anyone with local admin there can become Domain Admin.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Log Tier 0 accounts on to DCs and Tier 0 admin hosts (PAWs) only; enforce it with 'Deny log on' user rights for Tier 0 groups on lower tiers.",
+      "Add Tier 0 accounts to Protected Users."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4624 for Tier 0 accounts on non-Tier 0 hosts.",
+    "references": [
+      "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model"
+    ],
+    "mitre_attack": [
+      "T1003.001",
+      "T1550"
+    ],
+    "equivalent_in": [
+      "BloodHound:HasSession"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-007",
+    "title": "Services running as domain accounts",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry Services\\*\\ObjectName"
+    ],
+    "ldap_filter": null,
+    "logic": "Windows services configured to start as a domain account store that password as an LSA secret on the host; local admins can recover it. FAIL when the account is Tier 0 (on any host except DCs); WARNING for other domain accounts.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Run services as gMSA or virtual accounts; never as a Tier 0 account.",
+      "Rotate the password of every flagged account after moving the service."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview"
+    ],
+    "mitre_attack": [
+      "T1003.004"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-008",
+    "title": "Print Spooler exposed (authentication coercion)",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: \\\\host\\pipe\\spoolss"
+    ],
+    "ldap_filter": null,
+    "logic": "The spoolss named pipe answers remotely. Any domain user can make the host authenticate to an attacker (PrinterBug). FAIL on domain controllers and hosts with unconstrained delegation; WARNING on other servers. Workstations are not listed.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Printing from or through that host stops.",
+    "remediation_steps": [
+      "Disable the Print Spooler service on DCs and on servers that do not print."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-print-spooler"
+    ],
+    "mitre_attack": [
+      "T1187"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-009",
+    "title": "WebClient running (HTTP coercion and relay)",
+    "category": "Servers and clients",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: \\\\host\\pipe\\DAV RPC SERVICE"
+    ],
+    "ldap_filter": null,
+    "logic": "The WebClient service answers on its named pipe. Coerced authentication then goes over HTTP, which can be relayed to LDAP or AD CS even where SMB signing is enforced.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Disable the WebClient service where WebDAV is not needed."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview"
+    ],
+    "mitre_attack": [
+      "T1187",
+      "T1557"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-010",
+    "title": "WDigest stores clear-text passwords",
+    "category": "Servers and clients",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "UseLogonCredential = 1 under WDigest: LSASS keeps clear-text passwords of everyone who logs on.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set UseLogonCredential to 0 by GPO and reboot or log users off."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/credentials-protection-and-management"
+    ],
+    "mitre_attack": [
+      "T1003.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-011",
+    "title": "NTLMv1 / LM accepted on hosts",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "LmCompatibilityLevel below 3 lets the host send or accept LM/NTLMv1 responses, which can be cracked to the NT hash. Missing value is the OS default (3) and passes.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set 'LAN Manager authentication level' to 5 after checking NTLMv1 use (ADS-READY-002)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-012",
+    "title": "Remote UAC disabled for local accounts",
+    "category": "Servers and clients",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "LocalAccountTokenFilterPolicy = 1 gives local accounts full admin tokens over the network, so a shared local admin password or hash works for lateral movement.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the value (default 0); deploy LAPS so local passwords are unique."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction"
+    ],
+    "mitre_attack": [
+      "T1550.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-013",
+    "title": "AlwaysInstallElevated policy",
+    "category": "Servers and clients",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "AlwaysInstallElevated = 1 in the machine policy. If the user policy is set too, any user can install an MSI as SYSTEM.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set 'Always install with elevated privileges' to Disabled in both machine and user policy."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/msi/alwaysinstallelevated"
+    ],
+    "mitre_attack": [
+      "T1548"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-014",
+    "title": "RDP without Network Level Authentication",
+    "category": "Servers and clients",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "Remote Desktop is enabled (fDenyTSConnections=0) and UserAuthentication=0, so the logon screen is exposed before authentication.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Require NLA: 'Require user authentication for remote connections by using NLA'."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"
+    ],
+    "mitre_attack": [
+      "T1021.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-015",
+    "title": "LSA protection and Credential Guard on servers",
+    "category": "Servers and clients",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "Servers where neither RunAsPPL nor Credential Guard (LsaCfgFlags) is enabled: credential dumping from LSASS needs only local admin.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Unsigned LSA plug-ins (old smart-card or password-filter DLLs) stop loading.",
+    "remediation_steps": [
+      "Enable LSA protection (RunAsPPL) and, where hardware allows, Credential Guard."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"
+    ],
+    "mitre_attack": [
+      "T1003.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-016",
+    "title": "LLMNR not disabled by policy",
+    "category": "Servers and clients",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module: remote registry"
+    ],
+    "ldap_filter": null,
+    "logic": "EnableMulticast is not 0, so the host answers and sends LLMNR queries that attackers on the LAN can spoof to capture NTLM hashes.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set 'Turn off multicast name resolution' to Enabled by GPO; disable NBT-NS as well."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-HOST-017",
+    "title": "Host collection coverage",
+    "category": "Servers and clients",
+    "severity": "Info",
+    "risk_score": 0,
+    "maturity_level": 5,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote host module"
+    ],
+    "ldap_filter": null,
+    "logic": "How many targeted hosts answered and which readers were denied. Unreachable hosts are not evaluated by the other host checks.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Run from a DC that can reach all subnets; allow TCP 445 from the DC; start the RemoteRegistry service (Manual trigger start is enough) where registry data is missing."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-001",
+    "title": "Kerberoastable privileged accounts",
+    "category": "Kerberos",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:servicePrincipalName",
+      "LDAP:userAccountControl",
+      "LDAP:adminCount"
+    ],
+    "ldap_filter": "(&(objectCategory=person)(objectClass=user)(servicePrincipalName=*))",
+    "logic": "Enabled user accounts with a servicePrincipalName that are members (directly or nested) of Tier 0 groups or have adminCount=1. Any domain user can request their service ticket and crack the password offline. FAIL if any exist. The tool never requests tickets.",
+    "false_positive_notes": "Legacy service accounts may be required; replace rather than ignore.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the SPN from privileged accounts, or move the service to a gMSA.",
+      "If an SPN is unavoidable, set a random password of 25+ characters and AES-only encryption.",
+      "Never run services under Domain Admins."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4769 with ticket encryption type 0x17 from unusual clients; many 4769 for one account.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview"
+    ],
+    "mitre_attack": [
+      "T1558.003"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION",
+      "PurpleKnight:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-002",
+    "title": "Kerberoastable user accounts",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:servicePrincipalName"
+    ],
+    "ldap_filter": null,
+    "logic": "All enabled user accounts (except krbtgt) that carry an SPN. Reported as a warning because risk depends on password strength, which the tool cannot see.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Migrate services to group managed service accounts (gMSA).",
+      "For remaining accounts use 25+ character random passwords and enforce AES."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4769 with encryption type 0x17.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview"
+    ],
+    "mitre_attack": [
+      "T1558.003"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-003",
+    "title": "AS-REP roastable accounts",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": "(userAccountControl:1.2.840.113556.1.4.803:=4194304)",
+    "logic": "Enabled users with 'Do not require Kerberos preauthentication' (userAccountControl bit 0x400000). Anyone can request an encrypted blob to crack offline. The tool does not send AS-REQ messages.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Clear 'Do not require Kerberos preauthentication' on these accounts.",
+      "If required for a legacy application, set a long random password."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4768 with PreAuthType 0.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    ],
+    "mitre_attack": [
+      "T1558.004"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-004",
+    "title": "Unconstrained delegation",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": "(userAccountControl:1.2.840.113556.1.4.803:=524288)",
+    "logic": "Enabled users and non-DC computers with TRUSTED_FOR_DELEGATION (0x80000). Any account that authenticates to such a host leaves a forwardable TGT there.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Applications relying on delegation can fail until reconfigured.",
+    "remediation_steps": [
+      "Replace with constrained or resource-based constrained delegation.",
+      "Add privileged accounts to Protected Users and set 'sensitive and cannot be delegated'."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    ],
+    "mitre_attack": [
+      "T1558"
+    ],
+    "equivalent_in": [
+      "PingCastle:P-UnconstrainedDelegation"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-005",
+    "title": "Constrained delegation to domain controllers or with protocol transition",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-AllowedToDelegateTo",
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": null,
+    "logic": "msDS-AllowedToDelegateTo entries pointing at a domain controller (FAIL), or protocol transition (TRUSTED_TO_AUTH_FOR_DELEGATION, 0x1000000) enabled (WARNING).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove delegation to DC services unless explicitly designed.",
+      "Disable protocol transition where Kerberos-only delegation is enough."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    ],
+    "mitre_attack": [
+      "T1558"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-006",
+    "title": "Resource-based constrained delegation on DCs or privileged accounts",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-AllowedToActOnBehalfOfOtherIdentity"
+    ],
+    "ldap_filter": null,
+    "logic": "msDS-AllowedToActOnBehalfOfOtherIdentity is set on a domain controller computer object or on a Tier 0 user. Writers of this attribute can impersonate users to it.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Clear the attribute unless documented.",
+      "Restrict who can write it (see ACL checks)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    ],
+    "mitre_attack": [
+      "T1558"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-007",
+    "title": "DES-only or reversible password encryption",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:userAccountControl"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled accounts with USE_DES_KEY_ONLY (0x200000) or ENCRYPTED_TEXT_PWD_ALLOWED (0x80). Both weaken stored credentials.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Clear both flags and reset the password so new AES keys are generated."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    ],
+    "mitre_attack": [
+      "T1556"
+    ],
+    "equivalent_in": [
+      "PingCastle:S-DesEnabled",
+      "PingCastle:A-ReversiblePwd"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-008",
+    "title": "krbtgt password age",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:pwdLastSet"
+    ],
+    "ldap_filter": null,
+    "logic": "Age of the krbtgt password. Older than 365 days FAIL, older than 180 days WARNING. A stolen krbtgt key allows golden tickets until it is reset twice.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "A reset invalidates existing tickets. Do the second reset only after replication.",
+    "remediation_steps": [
+      "Reset krbtgt twice, with a full replication cycle (and at least the maximum ticket lifetime) between resets.",
+      "Use Microsoft's published krbtgt reset procedure and monitor for errors."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password"
+    ],
+    "mitre_attack": [
+      "T1558.001"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-009",
+    "title": "Shadow credentials (msDS-KeyCredentialLink)",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-KeyCredentialLink"
+    ],
+    "ldap_filter": null,
+    "logic": "Accounts with msDS-KeyCredentialLink values. On DCs or Tier 0 users this is FAIL; elsewhere WARNING, since Windows Hello for Business legitimately uses it. Only the number of values is stored, never key material.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Clear unexpected values from privileged accounts and DCs.",
+      "Restrict write access to this attribute to Key Admins / Enterprise Key Admins."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/"
+    ],
+    "mitre_attack": [
+      "T1556"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-010",
+    "title": "Service accounts without AES advertised",
+    "category": "Kerberos",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-SupportedEncryptionTypes"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled user accounts with an SPN where msDS-SupportedEncryptionTypes does not include AES128 (0x8) or AES256 (0x10). Actual ticket encryption depends on KDC policy and available keys.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Clients and services that only support RC4 will fail to authenticate.",
+    "remediation_steps": [
+      "Set msDS-SupportedEncryptionTypes to 24 (AES128+AES256) after confirming support.",
+      "Reset the password afterwards so AES keys exist."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    ],
+    "mitre_attack": [
+      "T1558.003"
+    ],
+    "equivalent_in": [
+      "PingCastle:S-AesNotEnabled",
+      "ANSSI:vuln3_kerberos_properties_encryption"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-KRB-011",
+    "title": "gMSA passwords readable by broad or non-Tier 0 principals",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-GroupMSAMembership"
+    ],
+    "ldap_filter": null,
+    "logic": "msDS-GroupMSAMembership names who may retrieve a gMSA password. FAIL when a broad group may read it, or when the gMSA is in a Tier 0 group and a non-Tier 0 principal may read it.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Limit PrincipalsAllowedToRetrieveManagedPassword to the computers that run the service."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 4662 with the msDS-ManagedPassword property GUID.",
+    "references": [
+      "https://bloodhound.specterops.io/resources/edges/overview"
+    ],
+    "mitre_attack": [
+      "T1555"
+    ],
+    "equivalent_in": [
+      "BloodHound:ReadGMSAPassword"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-LAPS-001",
+    "title": "LAPS deployment and coverage",
+    "category": "Domain configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:ms-Mcs-AdmPwdExpirationTime",
+      "LDAP:msLAPS-PasswordExpirationTime"
+    ],
+    "ldap_filter": null,
+    "logic": "Neither legacy LAPS nor Windows LAPS schema attributes exist (FAIL), or fewer than 100% of enabled non-DC computers have a LAPS password expiration time (WARNING).",
+    "false_positive_notes": "Machines that are not Windows or are newly joined may not have a password yet.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Deploy Windows LAPS and extend the schema.",
+      "Apply the policy to all workstation and server OUs."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"
+    ],
+    "mitre_attack": [
+      "T1550.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-NET-001",
+    "title": "Legacy TLS/SSL protocol versions enabled",
+    "category": "TLS and network services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "TLS prober"
+    ],
+    "ldap_filter": null,
+    "logic": "Endpoints (LDAPS, GC/SSL, RDP, WinRM, HTTPS, ...) that still negotiate SSL 3.0, TLS 1.0 or TLS 1.1. Detected with hand-built handshakes, so versions the local OpenSSL refuses are still tested.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Clients older than Windows 7 / Java 8 lose access.",
+    "remediation_steps": [
+      "Disable SSL 3.0, TLS 1.0 and TLS 1.1 in SCHANNEL (Protocols registry keys or GPO)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html"
+    ],
+    "mitre_attack": [
+      "T1557"
+    ],
+    "equivalent_in": [
+      "testssl.sh"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-NET-002",
+    "title": "TLS configuration not BSI TR-02102-2 compliant",
+    "category": "TLS and network services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "TLS prober"
+    ],
+    "ldap_filter": null,
+    "logic": "Endpoints offering cipher suites, key sizes or certificate signatures that BSI TR-02102-2 does not allow (for example RC4, 3DES, CBC without Encrypt-then-MAC, RSA key exchange, RSA keys under 3000 bit, SHA-1 signatures).",
+    "false_positive_notes": "BSI is stricter than most vendor baselines; 'compliant-legacy' items are allowed transitionally and are not counted.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Restrict the SCHANNEL cipher suite order to ECDHE with AES-GCM; reissue weak certificates."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html"
+    ],
+    "mitre_attack": [
+      "T1557"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PATH-001",
+    "title": "Attack paths to Tier 0",
+    "category": "Attack paths",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "All collected datasets"
+    ],
+    "ldap_filter": null,
+    "logic": "Builds a graph from every collected fact that hands over Tier 0 (dangerous ACEs, DCSync, GPO edit rights, vulnerable templates, gMSA readers, DnsAdmins, roastable Tier 0 accounts, unconstrained delegation, local admin rights with Tier 0 sessions or services, shared passwords) and finds who can reach Tier 0. FAIL when a broad group (Domain Users, Authenticated Users, Everyone, ...) has a path: every user is effectively Domain Admin. WARNING when only specific principals have one. The 'choke points' are a minimum cut: fixing just those edges removes every path found.",
+    "false_positive_notes": "Kerberoast/AS-REP edges assume the password can be cracked.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Fix the listed choke points first; they cover every path with the fewest changes.",
+      "Then re-run the scan and confirm the path count is zero."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://bloodhound.specterops.io/resources/edges/overview"
+    ],
+    "mitre_attack": [
+      "TA0004",
+      "TA0008"
+    ],
+    "equivalent_in": [
+      "BloodHound:Shortest paths to Domain Admins"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-001",
+    "title": "ESC1: enrollee-supplied subject on an authentication template",
+    "category": "Active Directory Certificate Services",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msPKI-Certificate-Name-Flag",
+      "LDAP:pKIExtendedKeyUsage",
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "A published template where the requester supplies the subject (name flag 0x1), the EKU allows client authentication (or is empty/any-purpose), no manager approval or RA signature is required, and a low-privileged group (Domain Users, Domain Computers, Authenticated Users, Everyone) has an enrollment allow entry. Confirm effective access and issuance policy separately because deny entries are outside this review.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Applications that rely on subject supply (for example web servers, NDES) need a redesigned template.",
+    "remediation_steps": [
+      "Disable 'Supply in the request' or remove the authentication EKU.",
+      "Require CA certificate manager approval, or restrict enrollment to a small group.",
+      "Review each flagged template with the PKI owner; unpublish it first if it is not needed."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Events 4886/4887 where the requester differs from the subject or SAN; CA audit must be enabled.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf",
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith:ESC1",
+      "Certipy:ESC1",
+      "Microsoft Defender for Identity:ESC1"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-002",
+    "title": "ESC2: any-purpose or SubCA template open to low-privileged users",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:pKIExtendedKeyUsage",
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "A published template with the Any Purpose EKU or no EKU at all (SubCA) that low-privileged groups can enroll in without approval. The certificate can be used for any purpose, including as an enrollment agent.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Restrict the EKU to the required purposes.",
+      "Review each flagged template with the PKI owner; unpublish it first if it is not needed."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith:ESC2",
+      "Certipy:ESC2"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-003",
+    "title": "ESC3: certificate request agent template open to low-privileged users",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:pKIExtendedKeyUsage"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL for a published Certificate Request Agent or Any Purpose template with a broad enrollment allow entry and no approval or signature requirement. Confirm effective access and CA enrollment agent restrictions separately.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Restrict enrollment to a small group and configure enrollment agent restrictions."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith:ESC3",
+      "Certipy:ESC3"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-004",
+    "title": "ESC4: low-privileged write access to certificate templates",
+    "category": "Active Directory Certificate Services",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "Template objects where a principal other than SYSTEM, Administrators, Domain Admins or Enterprise Admins holds GenericAll, GenericWrite, WriteDacl or WriteOwner. The principal can turn the template into an ESC1 template.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the ACE and reset the template ACL to the Microsoft default.",
+      "Review who changed it (event 5136)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 5136 on pKICertificateTemplate objects.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+    ],
+    "mitre_attack": [
+      "T1649",
+      "T1222.001"
+    ],
+    "equivalent_in": [
+      "Locksmith:ESC4",
+      "Certipy:ESC4",
+      "Microsoft Defender for Identity:ESC4"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-005",
+    "title": "ESC5: dangerous rights on CA enrollment service objects",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:nTSecurityDescriptor"
+    ],
+    "ldap_filter": null,
+    "logic": "CA enrollment-service objects in the Configuration partition where an untrusted principal holds GenericAll, GenericWrite, WriteDacl or WriteOwner. CA-local permissions (ManageCA, ManageCertificates; ESC7) are not readable from AD.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Reset the object ACL to the default and investigate how the ACE was added."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+    ],
+    "mitre_attack": [
+      "T1649",
+      "T1222.001"
+    ],
+    "equivalent_in": [
+      "Locksmith:ESC5",
+      "Certipy:ESC5"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-006",
+    "title": "ESC9: authentication template without the security extension",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msPKI-Enrollment-Flag"
+    ],
+    "ldap_filter": null,
+    "logic": "A published, low-privileged-enrollable authentication template with the CT_FLAG_NO_SECURITY_EXTENSION flag (0x80000). Certificates carry no SID, so mapping depends on weaker rules unless strong certificate binding is enforced on all DCs.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Clear the flag, and enforce StrongCertificateBindingEnforcement=2 on DCs."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Locksmith:ESC9",
+      "Certipy:ESC9"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-007",
+    "title": "ESC15: version 1 template with enrollee-supplied subject",
+    "category": "Active Directory Certificate Services",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msPKI-Template-Schema-Version"
+    ],
+    "ldap_filter": null,
+    "logic": "A published schema-version-1 template with 'Supply in the request' that low-privileged groups can enroll in (EKUwu, CVE-2024-49019). Whether the CAs are patched cannot be determined from AD (NEEDS_VERIFICATION).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Install the November 2024 or later CA updates and move the template to schema version 2 or higher."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-49019"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC15"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-008",
+    "title": "Certificate templates with small keys",
+    "category": "Active Directory Certificate Services",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msPKI-Minimal-Key-Size"
+    ],
+    "ldap_filter": null,
+    "logic": "Published templates whose configured minimum is between 1 and 2047 bits. The snapshot lacks the key algorithm. Confirm RSA before applying this threshold.",
+    "false_positive_notes": "Elliptic curve keys use smaller bit lengths. Review the algorithm before treating a match as weak.",
+    "impact_of_fix": "Very old devices that cannot generate 2048-bit keys will fail to enroll.",
+    "remediation_steps": [
+      "Raise the minimum key size to 2048 (RSA) or use ECDSA P-256 or higher."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-009",
+    "title": "ESC6: CA accepts subject alternative names from requests",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote registry: CertSvc\\Configuration\\<CA>\\PolicyModules\\...\\EditFlags"
+    ],
+    "ldap_filter": null,
+    "logic": "EDITF_ATTRIBUTESUBJECTALTNAME2 is set in the CA policy module EditFlags, so any template a user can enroll in lets them name another identity in the SAN.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Requests that rely on the SAN attribute (some appliances) must use a template with 'Supply in the request' instead.",
+    "remediation_steps": [
+      "certutil -config <CA> -setreg policy\\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2; restart CertSvc."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf",
+      "https://github.com/jakehildreth/Locksmith"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC6",
+      "Locksmith:ESC6"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-010",
+    "title": "ESC7: CA management rights for non-Tier 0 principals",
+    "category": "Active Directory Certificate Services",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote registry: CertSvc\\Configuration\\<CA>\\Security"
+    ],
+    "ldap_filter": null,
+    "logic": "ManageCA or ManageCertificates on the CA (its Security registry value) granted to a principal outside Tier 0. ManageCA can enable ESC6 or approve pending requests; ManageCertificates can issue failed requests.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the rights in the CA console (Security tab) for everyone but PKI Tier 0 admins."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf",
+      "https://github.com/jakehildreth/Locksmith"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC7",
+      "Locksmith:ESC7"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-011",
+    "title": "ESC11: RPC enrollment without required encryption",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote registry: CertSvc\\Configuration\\<CA>\\InterfaceFlags"
+    ],
+    "ldap_filter": null,
+    "logic": "IF_ENFORCEENCRYPTICERTREQUEST is not set in InterfaceFlags, so NTLM authentication to the CA's RPC interface can be relayed to obtain a certificate.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Windows XP / Server 2003 clients cannot enroll.",
+    "remediation_steps": [
+      "certutil -setreg CA\\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST; restart CertSvc."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://blog.compass-security.com/2022/11/relaying-to-ad-certificate-services-over-rpc/"
+    ],
+    "mitre_attack": [
+      "T1557",
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC11"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-012",
+    "title": "ESC16: security extension disabled CA-wide",
+    "category": "Active Directory Certificate Services",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Remote registry: ...\\PolicyModules\\...\\DisableExtensionList"
+    ],
+    "ldap_filter": null,
+    "logic": "The SID security extension (1.3.6.1.4.1.311.25.2) is in the policy module's DisableExtensionList, so no certificate carries the requester's SID and strong certificate mapping cannot work (every template behaves like ESC9).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the OID from DisableExtensionList and restart CertSvc."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://github.com/jakehildreth/Locksmith"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC16"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-013",
+    "title": "ESC8: web enrollment reachable with NTLM",
+    "category": "Active Directory Certificate Services",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Probe: GET /certsrv/ on CA hosts"
+    ],
+    "ldap_filter": null,
+    "logic": "http://<CA>/certsrv/ answers with an NTLM or Negotiate challenge, so coerced machine authentication (for example a DC's) can be relayed to obtain a certificate for that machine. HTTPS-only endpoints are WARNING: Extended Protection for Authentication cannot be observed from outside, verify it in IIS.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the Web Enrollment role if unused; otherwise require HTTPS with EPA and disable NTLM on the IIS site."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://support.microsoft.com/kb/5005413",
+      "https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf"
+    ],
+    "mitre_attack": [
+      "T1557",
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC8"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PKI-014",
+    "title": "ESC13: issuance policy linked to a group",
+    "category": "Active Directory Certificate Services",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msPKI-Certificate-Policy",
+      "LDAP:msDS-OIDToGroupLink"
+    ],
+    "ldap_filter": null,
+    "logic": "A published template that low-privileged users can enroll in carries an issuance policy whose OID object is linked to a group (msDS-OIDToGroupLink). Authenticating with such a certificate adds that group to the user's token.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove the group link, or restrict enrollment on the template to the intended members."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53"
+    ],
+    "mitre_attack": [
+      "T1649"
+    ],
+    "equivalent_in": [
+      "Certipy:ESC13",
+      "Locksmith:ESC13"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-001",
+    "title": "Number of Domain Admins",
+    "category": "Privileged access",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:memberOf"
+    ],
+    "ldap_filter": null,
+    "logic": "Enabled user members of Domain Admins (nested). More than 5 is a WARNING; fewer privileged accounts shrink the attack surface.",
+    "false_positive_notes": "Larger domains may legitimately need more administrators.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove standing membership; use just-in-time elevation where possible."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-002",
+    "title": "Schema Admins and Enterprise Admins membership",
+    "category": "Privileged access",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:memberOf"
+    ],
+    "ldap_filter": null,
+    "logic": "Schema Admins should be empty outside schema changes. Enterprise Admins should hold only the forest root Administrator in normal operation.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Empty Schema Admins; add members only for a change window.",
+      "Remove day-to-day accounts from Enterprise Admins."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-003",
+    "title": "Operator groups are not empty",
+    "category": "Privileged access",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:memberOf"
+    ],
+    "ldap_filter": null,
+    "logic": "Account, Server, Print and Backup Operators grant rights that lead to domain compromise (for example logon on DCs, backup of NTDS). They should be empty.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove members and grant narrowly scoped delegated rights instead."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-004",
+    "title": "Computer accounts in privileged groups",
+    "category": "Privileged access",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:memberOf"
+    ],
+    "ldap_filter": null,
+    "logic": "Non-DC computer accounts that are members of Tier 0 groups.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove them. Compromise of that machine would give domain control."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory"
+    ],
+    "mitre_attack": [
+      "T1078.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-005",
+    "title": "Disabled or stale accounts in privileged groups",
+    "category": "Privileged access",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:lastLogonTimestamp"
+    ],
+    "ldap_filter": null,
+    "logic": "Disabled users, or enabled users inactive for 90+ days, that remain Tier 0 members. The built-in Administrator (RID 500) is ignored: disabling it is a hardened state.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Remove them from privileged groups."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-006",
+    "title": "Pre-Windows 2000 Compatible Access is over-populated",
+    "category": "Privileged access",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:member of S-1-5-32-554"
+    ],
+    "ldap_filter": null,
+    "logic": "Everyone or Anonymous Logon in the group is FAIL (anonymous directory reads). Authenticated Users is WARNING: it widens read access to many attributes.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Very old applications that enumerate users anonymously can break.",
+    "remediation_steps": [
+      "Remove Everyone, Anonymous Logon and Authenticated Users unless a documented legacy system (NT4-era RAS, some NAS) needs them."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory"
+    ],
+    "mitre_attack": [
+      "T1087.002"
+    ],
+    "equivalent_in": [
+      "PingCastle:A-PreWin2000Other"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-007",
+    "title": "DnsAdmins has members",
+    "category": "Privileged access",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:member of DnsAdmins"
+    ],
+    "ldap_filter": null,
+    "logic": "Members of DnsAdmins can make the DNS service on a domain controller load an arbitrary DLL (ServerLevelPluginDll) and therefore run code as SYSTEM on the DC. Treat the group as Tier 0. Non-empty is WARNING.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "DNS delegation to non-admins must be redesigned.",
+    "remediation_steps": [
+      "Empty DnsAdmins, or move DNS administration to Tier 0 admins only.",
+      "Monitor changes to the group and to ServerLevelPluginDll."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Event 770 in the DNS Server log; registry change of ServerLevelPluginDll.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"
+    ],
+    "mitre_attack": [
+      "T1574.002",
+      "T1068"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PRIV-008",
+    "title": "Recent changes to Tier 0 group membership",
+    "category": "Privileged access",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:msDS-ReplValueMetaData"
+    ],
+    "ldap_filter": null,
+    "logic": "Direct members added to a Tier 0 group in the last 30 days, read from replication metadata (msDS-ReplValueMetaData) so no audit log is needed. WARNING for review: unexpected additions are a classic persistence step.",
+    "false_positive_notes": "Planned admin onboarding appears here.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Confirm each addition against a change ticket; remove unknown members and investigate."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Events 4728, 4732, 4756 on DCs.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-replvaluemetadata"
+    ],
+    "mitre_attack": [
+      "T1098",
+      "T1078.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PWD-001",
+    "title": "Accounts that share a password",
+    "category": "Password hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Hash export / DSInternals"
+    ],
+    "ldap_filter": null,
+    "logic": "Groups of accounts whose NT hashes are identical, i.e. the same password. Compromise of one gives pass-the-hash access to all. Source: an operator-supplied hash export or DSInternals Test-PasswordQuality; only account names are kept.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Have each owner set a unique password; replace service-account reuse with gMSA."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Test-PasswordQuality.md"
+    ],
+    "mitre_attack": [
+      "T1550.002",
+      "T1110.004"
+    ],
+    "equivalent_in": [
+      "DSInternals:DuplicatePasswordGroups"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PWD-002",
+    "title": "Accounts with an empty password",
+    "category": "Password hygiene",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Hash export / DSInternals"
+    ],
+    "ldap_filter": null,
+    "logic": "Accounts whose NT hash is the hash of the empty string.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set a password or disable the account; clear PASSWD_NOTREQD (ADS-ACC-001)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Test-PasswordQuality.md"
+    ],
+    "mitre_attack": [
+      "T1078"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-PWD-003",
+    "title": "Tier 0 account shares its password with a lower-tier account",
+    "category": "Password hygiene",
+    "severity": "Critical",
+    "risk_score": 95,
+    "maturity_level": 1,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Hash export / DSInternals"
+    ],
+    "ldap_filter": null,
+    "logic": "A shared-password group contains both a Tier 0 account and a non-Tier 0 account. The lower-tier account (often used on workstations) exposes the Tier 0 password.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Reset the Tier 0 account password immediately and to a value never used elsewhere."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Test-PasswordQuality.md"
+    ],
+    "mitre_attack": [
+      "T1550.002"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-READY-001",
+    "title": "Clients using unsigned or clear-text LDAP binds",
+    "category": "Hardening readiness",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Event log: Directory Service 2887/2889"
+    ],
+    "ldap_filter": null,
+    "logic": "From events 2889 (per client) and 2887 (daily count) on this DC in the look-back window. Clear-text simple binds send passwords readable on the wire: FAIL. Unsigned SASL binds only: WARNING. These are exactly the clients that break when LDAP signing (ADS-DC-005) is enforced. If only 2887 appears, set 'LDAP Interface Events' diagnostics to 2 for a day to get the client list.",
+    "false_positive_notes": "Only this DC's log is read; run on every DC for full coverage.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Fix each listed client (enable signing, use LDAPS or SASL), then enforce signing."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server"
+    ],
+    "mitre_attack": [
+      "T1557",
+      "T1040"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-READY-002",
+    "title": "NTLMv1 authentications observed",
+    "category": "Hardening readiness",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Event log: Security 4624"
+    ],
+    "ldap_filter": null,
+    "logic": "Successful logons (4624) on this DC with LmPackageName 'NTLM V1' in the look-back window. NTLMv1 responses can be cracked to the NT hash. The listed sources break when LmCompatibilityLevel 5 is enforced.",
+    "false_positive_notes": "Requires 'Audit Logon' success auditing; only this DC's log is read.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Reconfigure or replace each listed source, then set LmCompatibilityLevel to 5."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level"
+    ],
+    "mitre_attack": [
+      "T1557.001"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-READY-003",
+    "title": "Kerberos tickets issued with RC4",
+    "category": "Hardening readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Event log: Security 4768/4769"
+    ],
+    "ldap_filter": null,
+    "logic": "TGTs (4768) and service tickets (4769) on this DC with encryption type 0x17/0x18 (RC4). RC4 tickets are what Kerberoasting cracks fastest, and these are the accounts and clients to fix before RC4 is removed from the domain.",
+    "false_positive_notes": "Requires Kerberos ticket auditing; only this DC's log is read.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Set msDS-SupportedEncryptionTypes to AES on the listed service accounts and reset their passwords; update or replace clients that only request RC4."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos"
+    ],
+    "mitre_attack": [
+      "T1558.003"
+    ],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-TRUST-001",
+    "title": "External trust without SID filtering",
+    "category": "Trusts",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:trustAttributes"
+    ],
+    "ldap_filter": null,
+    "logic": "External (non-forest, non-intra-forest) trusts, or forest trusts treated as external, without the quarantine bit (0x4). SIDs injected through sIDHistory could grant privileges across the trust. Direction is not evaluated.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Legitimate migrated accounts relying on SID history will lose access.",
+    "remediation_steps": [
+      "Enable SID filtering: netdom trust <trusting> /domain:<trusted> /quarantine:Yes."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e9a2d23c-c31e-4a6f-88a0-6646fdb51a3c"
+    ],
+    "mitre_attack": [
+      "T1134.005"
+    ],
+    "equivalent_in": [
+      "PingCastle:T-SIDFiltering"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-TRUST-002",
+    "title": "TGT delegation enabled across a trust",
+    "category": "Trusts",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:trustAttributes"
+    ],
+    "ldap_filter": null,
+    "logic": "trustAttributes has the ENABLE_TGT_DELEGATION bit (0x800), allowing unconstrained delegation tickets to cross the trust.",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Disable TGT delegation: netdom trust ... /EnableTgtDelegation:No."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e9a2d23c-c31e-4a6f-88a0-6646fdb51a3c"
+    ],
+    "mitre_attack": [
+      "T1558"
+    ],
+    "equivalent_in": [
+      "PingCastle:T-TGTDelegation",
+      "ANSSI:vuln3_trusts_tgt_deleg"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-TRUST-003",
+    "title": "Trust forced to RC4 encryption",
+    "category": "Trusts",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:trustAttributes"
+    ],
+    "ldap_filter": null,
+    "logic": "trustAttributes has USES_RC4_ENCRYPTION (0x80).",
+    "false_positive_notes": "Review the listed objects against their documented purpose.",
+    "impact_of_fix": "Test the change on a pilot group before wide rollout.",
+    "remediation_steps": [
+      "Configure the trust to use AES (set msDS-SupportedEncryptionTypes on the trust object)."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e9a2d23c-c31e-4a6f-88a0-6646fdb51a3c"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-TRUST-004",
+    "title": "Cross-organization trust without selective authentication",
+    "category": "Trusts",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "LDAP:trustAttributes"
+    ],
+    "ldap_filter": null,
+    "logic": "External and forest trusts without the selective authentication bit (0x10). With forest-wide authentication every trusted user can authenticate to every server.",
+    "false_positive_notes": "Trusts between parts of one organization often use forest-wide authentication.",
+    "impact_of_fix": "Users lose access until 'Allowed to authenticate' is granted on resources.",
+    "remediation_steps": [
+      "Enable selective authentication and grant 'Allowed to authenticate' per resource."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review related directory change events.",
+    "references": [
+      "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e9a2d23c-c31e-4a6f-88a0-6646fdb51a3c"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  }
+]

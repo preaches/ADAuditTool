@@ -1,0 +1,144 @@
+[
+  {
+    "id": "ADS-REC-001",
+    "title": "Writable DC backup coverage",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 1,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local recovery-owner export: backup_catalog.domain_id, source_dc_id, writable_at_backup, last_success_utc, restorable, inventory_complete",
+      "Local baseline: domain scope, approved recovery window and evidence freshness"
+    ],
+    "ldap_filter": null,
+    "logic": "Count distinct writable source DCs with restorable backups within the domain's recovery window. FAIL for zero, WARNING for one, PASS for at least two. Return NOT_EVALUATED for an unapproved, stale or incomplete evidence set.",
+    "false_positive_notes": "A single-DC domain cannot meet the redundancy target. Report the reason and the recovery impact.",
+    "impact_of_fix": "Additional backup jobs consume storage and I/O during the backup window.",
+    "remediation_steps": [
+      "Schedule and validate a second writable DC backup where the topology permits it.",
+      "Repeat the evidence comparison with the recovery owner."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare coverage after changes to DC placement and after each backup failure.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REC-002",
+    "title": "Recovery credential custody",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local recovery-owner export: escrow_review.domain_id, covered_backup_ids, custodian_available, verified_at_utc",
+      "Local baseline: domain scope, approved recovery window and evidence freshness",
+      "Local inventory: retained backup IDs by domain and completeness"
+    ],
+    "ldap_filter": null,
+    "logic": "Return NOT_EVALUATED for an empty inventory, missing custodian response, stale review or partial evidence. FAIL when the owner confirms there is no available custodian or any retained backup lacks required credential history. PASS only for verified custody of every retained backup with a custodian available.",
+    "false_positive_notes": "A vault inventory may record custody under an alternate identifier. Resolve it through the recovery owner.",
+    "impact_of_fix": "Changes to retention can invalidate recovery of older backups.",
+    "remediation_steps": [
+      "Have the custodian reconcile backup retention and recovery credential history. Record an attestation without credential material.",
+      "Repeat the evidence comparison with the recovery owner."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review custody exceptions when a recovery credential rotates or a backup retention period changes.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REC-003",
+    "title": "Forest recovery rehearsal coverage",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local recovery-owner export: exercise_log.domain_ids, isolation_confirmed, restore_verified, completed_at_utc, approval_record",
+      "Local baseline: domain scope, approved recovery window and evidence freshness"
+    ],
+    "ldap_filter": null,
+    "logic": "PASS when a dated, isolated exercise within the approved interval includes a verified restore for every domain. FAIL when a complete exercise register confirms the requirement was missed. Return NOT_EVALUATED for an unapproved, stale or incomplete evidence set.",
+    "false_positive_notes": "A documented subset rehearsal provides evidence only for the domains it covered.",
+    "impact_of_fix": "An isolated exercise requires recovery staff, compute capacity and protected copies of backups.",
+    "remediation_steps": [
+      "Schedule an isolated rehearsal for uncovered domains and retain the signed verification outcome.",
+      "Repeat the evidence comparison with the recovery owner."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Reconcile exercise results against the current domain inventory after forest topology changes.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REC-004",
+    "title": "Recovery-point selection procedure",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local recovery-owner export: recovery_plan.revision, domain_ids, incident_timeline_review, known_good_selection, owner_approved",
+      "Local baseline: domain scope, approved recovery window and evidence freshness",
+      "Local plan register: complete, approved plan ID by domain"
+    ],
+    "ldap_filter": null,
+    "logic": "Return NOT_EVALUATED if the plan register is inaccessible, incomplete or stale. FAIL when a complete register confirms a missing approved plan or a plan lacks a trusted recovery-point selection procedure for suspected compromise. PASS only if the approved procedure covers every domain.",
+    "false_positive_notes": "An incident-response annex can provide the procedure if the plan references its current revision.",
+    "impact_of_fix": "Older recovery points increase the number of legitimate changes that must be reconciled.",
+    "remediation_steps": [
+      "Have the backup and incident response owners agree on recovery-point selection and exercise it against a synthetic timeline.",
+      "Repeat the evidence comparison with the recovery owner."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review selection criteria when retention, response timelines or backup provenance changes.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-determine-how-to-recover"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  }
+]

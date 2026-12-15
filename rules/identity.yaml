@@ -1,0 +1,3369 @@
+[
+  {
+    "id": "ADS-REV-101",
+    "title": "Forest functional level",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_forest_level, minimum_supported_level",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the forest level falls below the approved floor. Otherwise PASS.",
+    "false_positive_notes": "Older DCs or dependent products may become incompatible. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Older DCs or dependent products may become incompatible. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Include all domains in compatibility testing before scheduling a level change.",
+      "Repeat the forest functional level review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_forest_level, minimum_supported_level across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-102",
+    "title": "Schema revision approval",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: observed_revision, approved_revisions",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the schema revision has no matching approved deployment. Otherwise PASS.",
+    "false_positive_notes": "A schema revision alone cannot identify its publisher. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A schema revision alone cannot identify its publisher. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile the schema release with the extension owner and test application compatibility in isolation.",
+      "Repeat the schema revision approval review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare observed_revision, approved_revisions across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-103",
+    "title": "Tombstone retention window",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_tombstone_days, minimum_recovery_days",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when effective retention is shorter than the recovery requirement. Otherwise PASS.",
+    "false_positive_notes": "Extending retention increases database storage. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Extending retention increases database storage. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Align retention with the backup and replication teams after a capacity review.",
+      "Repeat the tombstone retention window review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_tombstone_days, minimum_recovery_days across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-104",
+    "title": "Deleted-object recovery window",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_deleted_days, restore_sla_days",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective deleted-object period is shorter than the restoration SLA. Otherwise PASS.",
+    "false_positive_notes": "A default inherited period can satisfy the policy. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A default inherited period can satisfy the policy. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Test a representative restore against the agreed restoration period.",
+      "Repeat the deleted-object recovery window review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_deleted_days, restore_sla_days across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-105",
+    "title": "Protected-group exclusion policy",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: approved_exclusion_set, effective_exclusion_set",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an effective protection exclusion is outside the authorized set. Otherwise PASS.",
+    "false_positive_notes": "Changing inheritance behavior may interrupt delegated administration. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Changing inheritance behavior may interrupt delegated administration. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Have the delegation owner review exclusions and test protected-group administration.",
+      "Repeat the protected-group exclusion policy review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare approved_exclusion_set, effective_exclusion_set across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-106",
+    "title": "List-object visibility mode",
+    "category": "Domain & forest configuration",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_visibility_mode, approved_mode",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the observed visibility mode differs from policy. Otherwise PASS.",
+    "false_positive_notes": "Directory searches can change for address-book clients. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Directory searches can change for address-book clients. Confirm operational impact with the service owner before rollout.",
+    "remediation_steps": [
+      "Test visibility with representative application roles and reconcile the setting.",
+      "Repeat the list-object visibility mode review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_visibility_mode, approved_mode across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-107",
+    "title": "Anonymous SAM policy",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: anonymous_sam_allowed, role_allows_anonymous_sam",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an effective role permits anonymous SAM access contrary to policy. Otherwise PASS.",
+    "false_positive_notes": "Legacy discovery clients may rely on the current behavior. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Legacy discovery clients may rely on the current behavior. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate dependencies with client owners and stage enforcement.",
+      "Repeat the anonymous sam policy review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare anonymous_sam_allowed, role_allows_anonymous_sam across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-108",
+    "title": "Legacy compatibility group review",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_broad_memberships",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the compatibility group contains an unapproved broad membership. Otherwise PASS.",
+    "false_positive_notes": "Application access may depend on historical permissions. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Application access may depend on historical permissions. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review legacy service dependencies and retire unnecessary exceptions.",
+      "Repeat the legacy compatibility group review review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_broad_memberships across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-109",
+    "title": "Naming-context backup freshness",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: last_verified_backup_utc, maximum_age_hours",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when any required naming context lacks a successful backup within the allowed age. Otherwise PASS.",
+    "false_positive_notes": "A successful job may cover only some naming contexts. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A successful job may cover only some naming contexts. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile the backup inventory with the recovery plan and verify the next backup.",
+      "Repeat the naming-context backup freshness review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare last_verified_backup_utc, maximum_age_hours across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-110",
+    "title": "Replication convergence",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: oldest_success_age_hours, maximum_convergence_hours",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a required replication relationship exceeds the approved convergence interval. Otherwise PASS.",
+    "false_positive_notes": "Scheduled offline sites need their own convergence windows. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Scheduled offline sites need their own convergence windows. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Escalate persistent gaps to directory operations and confirm recovery across sites.",
+      "Repeat the replication convergence review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare oldest_success_age_hours, maximum_convergence_hours across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-111",
+    "title": "Replication isolation duration",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: longest_isolation_hours, approved_isolation_hours",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a partition has been isolated longer than its approved safe interval. Otherwise PASS.",
+    "false_positive_notes": "Reconnect decisions can affect directory consistency. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Reconnect decisions can affect directory consistency. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Have directory operations validate consistency before reconnecting an isolated replica.",
+      "Repeat the replication isolation duration review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare longest_isolation_hours, approved_isolation_hours across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-112",
+    "title": "Operations master coverage",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: missing_role_count, ambiguous_role_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a required role has no confirmed holder or more than one reported holder. Otherwise PASS.",
+    "false_positive_notes": "Reports taken during a planned transfer can disagree. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Reports taken during a planned transfer can disagree. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile the role inventory with the current transfer record.",
+      "Repeat the operations master coverage review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare missing_role_count, ambiguous_role_count across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-113",
+    "title": "Branch controller placement",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_branch_roles",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when branch controller roles diverge from the approved writable and read-only placement plan. Otherwise PASS.",
+    "false_positive_notes": "Branch authentication may depend on local availability. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Branch authentication may depend on local availability. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review branch resiliency and physical protection before relocating roles.",
+      "Repeat the branch controller placement review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_branch_roles across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-114",
+    "title": "Site subnet assignment",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unassigned_active_subnets, conflicting_subnets",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an active managed subnet has no site or conflicting site assignments. Otherwise PASS.",
+    "false_positive_notes": "Site changes can redirect traffic across WAN links. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Site changes can redirect traffic across WAN links. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Validate subnet boundaries with networking and update the site plan.",
+      "Repeat the site subnet assignment review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unassigned_active_subnets, conflicting_subnets across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-115",
+    "title": "LDAP query policy deviations",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_limit_changes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a query limit differs from its approved server profile. Otherwise PASS.",
+    "false_positive_notes": "Lower limits can interrupt bulk administrative applications. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Lower limits can interrupt bulk administrative applications. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review capacity metrics and reproduce representative client workloads before changing limits.",
+      "Repeat the ldap query policy deviations review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_limit_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-116",
+    "title": "Service identifier uniqueness",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: duplicate_spn_sets",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the complete normalized inventory contains duplicate service identifiers. Otherwise PASS.",
+    "false_positive_notes": "Changing a registration can disrupt service authentication. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Changing a registration can disrupt service authentication. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Ask the service owners to confirm the authoritative registrations before cleanup.",
+      "Repeat the service identifier uniqueness review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare duplicate_spn_sets across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-117",
+    "title": "Sign-in name uniqueness",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: duplicate_upn_sets",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a normalized sign-in name has multiple owners in the configured identity scope. Otherwise PASS.",
+    "false_positive_notes": "Sign-in names can be embedded in application mappings. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Sign-in names can be embedded in application mappings. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Coordinate renaming with identity synchronization and application owners.",
+      "Repeat the sign-in name uniqueness review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare duplicate_upn_sets across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-118",
+    "title": "Legacy account name consistency",
+    "category": "Domain & forest configuration",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: conflicting_legacy_names",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a legacy account name conflicts within a domain under its approved normalization rules. Otherwise PASS.",
+    "false_positive_notes": "Matching names across separate domains can be legitimate. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Matching names across separate domains can be legitimate. Confirm operational impact with the service owner before rollout.",
+    "remediation_steps": [
+      "Confirm domain boundaries and reconcile inconsistent names with provisioning.",
+      "Repeat the legacy account name consistency review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare conflicting_legacy_names across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-119",
+    "title": "Directory conflict resolution",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unresolved_conflicts, oldest_conflict_hours, resolution_sla_hours",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when unresolved replication conflicts exceed the resolution SLA. Otherwise PASS.",
+    "false_positive_notes": "Concurrent provisioning can create transient conflicts. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Concurrent provisioning can create transient conflicts. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile authoritative copies with the owner before approving cleanup.",
+      "Repeat the directory conflict resolution review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unresolved_conflicts, oldest_conflict_hours, resolution_sla_hours across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-120",
+    "title": "Computer inventory completeness",
+    "category": "Domain & forest configuration",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: active_computers_missing_os",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when managed active computers lack required OS inventory after the onboarding interval. Otherwise PASS.",
+    "false_positive_notes": "Appliances can use a separate inventory system. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Appliances can use a separate inventory system. Confirm operational impact with the service owner before rollout.",
+    "remediation_steps": [
+      "Refresh device inventory and reconcile provisioning failures.",
+      "Repeat the computer inventory completeness review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare active_computers_missing_os across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-121",
+    "title": "Lost-and-found object retention",
+    "category": "Domain & forest configuration",
+    "severity": "Low",
+    "risk_score": 20,
+    "maturity_level": 4,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_unclassified_objects",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an unclassified displaced object exceeds the approved triage interval. Otherwise PASS.",
+    "false_positive_notes": "Moving an object can change applied policy. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Moving an object can change applied policy. Confirm operational impact with the service owner before rollout.",
+    "remediation_steps": [
+      "Have the directory owner identify the correct parent and verify policy inheritance.",
+      "Repeat the lost-and-found object retention review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_unclassified_objects across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-122",
+    "title": "DNS wildcard governance",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_wildcard_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an active managed zone contains an unapproved wildcard. Otherwise PASS.",
+    "false_positive_notes": "Wildcard changes can interrupt hosted services. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Wildcard changes can interrupt hosted services. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Confirm intended routing and test explicit records with application owners.",
+      "Repeat the dns wildcard governance review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_wildcard_count across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-123",
+    "title": "DNS update policy",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: noncompliant_update_zones",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a zone permits updates beyond its approved authentication policy. Otherwise PASS.",
+    "false_positive_notes": "Managed devices may lose automatic registration. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Managed devices may lose automatic registration. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate DHCP integration and reconcile the effective update policy.",
+      "Repeat the dns update policy review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare noncompliant_update_zones across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-124",
+    "title": "DNS record creation policy",
+    "category": "Domain & forest configuration",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: zones_with_unapproved_creation_scope",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a managed zone permits record creation beyond the approved registration scope. Otherwise PASS.",
+    "false_positive_notes": "Tighter policy may interrupt self-registration. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Tighter policy may interrupt self-registration. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review the registration workflow with DNS operations and test normal enrollment.",
+      "Repeat the dns record creation policy review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare zones_with_unapproved_creation_scope across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-125",
+    "title": "Zone transfer approval",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: zones_with_unapproved_transfer_scope",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a transfer policy permits destinations outside the approved secondary service set. Otherwise PASS.",
+    "false_positive_notes": "A missing secondary may serve stale data. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A missing secondary may serve stale data. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile secondary service agreements and test zone refresh.",
+      "Repeat the zone transfer approval review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare zones_with_unapproved_transfer_scope across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-126",
+    "title": "DNS administration approval",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_dns_admin_memberships",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a DNS administrative membership has no current authorization. Otherwise PASS.",
+    "false_positive_notes": "Emergency DNS operations require designated backup staff. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Emergency DNS operations require designated backup staff. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Renew justified access and remove obsolete assignments after handover.",
+      "Repeat the dns administration approval review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_dns_admin_memberships across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-127",
+    "title": "DNS extension integrity",
+    "category": "Domain & forest configuration",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_dns_extensions",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Directory platform baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the directory engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the approved inventory cannot account for an active DNS server extension. Otherwise PASS.",
+    "false_positive_notes": "Changing a server extension can interrupt resolution. Confirm applicability against the dated directory service change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Changing a server extension can interrupt resolution. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate extension provenance and schedule a staged maintenance review.",
+      "Repeat the dns extension integrity review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_dns_extensions across consecutive approved exports for the same scope. Correlate unexplained changes with the directory service change register and escalate discrepancies to directory engineering.",
+    "references": [
+      "Organization policy: Directory platform baseline",
+      "Local evidence: Directory service change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-128",
+    "title": "Privileged membership review coverage",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: required_group_count, fully_reviewed_group_count, register_complete",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Return NOT_EVALUATED for an incomplete, stale or unapproved register or an empty required group inventory. A complete register can record missed reviews. FAIL when fully_reviewed_group_count is below required_group_count. PASS for equal counts. Negative counts or a reviewed count above the inventory give ERROR.",
+    "false_positive_notes": "Omitted nested memberships invalidate a direct-only review. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Omitted nested memberships invalidate a direct-only review. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile built-in, product-specific and custom administrative groups with each owner.",
+      "Repeat the privileged membership review coverage review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare required_group_count, fully_reviewed_group_count across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-129",
+    "title": "Administrative group nesting exceptions",
+    "category": "Privileged accounts & groups",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_nesting_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when administrative nesting exceeds the approved role model. Otherwise PASS.",
+    "false_positive_notes": "Removing a shared group can affect several services. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Removing a shared group can affect several services. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile indirect assignments with role owners and pilot changes.",
+      "Repeat the administrative group nesting exceptions review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_nesting_count across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-130",
+    "title": "Cross-organization administrative sponsorship",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unsponsored_external_memberships",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a foreign administrative membership lacks a current sponsor. Otherwise PASS.",
+    "false_positive_notes": "A shared support contract may authorize temporary access. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A shared support contract may authorize temporary access. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Confirm the sponsoring team and contract expiry before renewing access.",
+      "Repeat the cross-organization administrative sponsorship review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unsponsored_external_memberships across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-131",
+    "title": "Administrative rotation compliance",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_admin_rotations",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an active administrative identity exceeds its approved rotation interval. Otherwise PASS.",
+    "false_positive_notes": "Automated workloads can depend on the old identity. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Automated workloads can depend on the old identity. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Schedule a controlled rotation and verify emergency access continuity.",
+      "Repeat the administrative rotation compliance review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_admin_rotations across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-132",
+    "title": "Mailbox separation for administrators",
+    "category": "Privileged accounts & groups",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: admin_mailboxes_without_exception",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a dedicated administration account has an unapproved mailbox. Otherwise PASS.",
+    "false_positive_notes": "Alert delivery may depend on the existing mailbox. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Alert delivery may depend on the existing mailbox. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Move ordinary mail workflows to the user's standard identity.",
+      "Repeat the mailbox separation for administrators review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare admin_mailboxes_without_exception across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-133",
+    "title": "Strong sign-in enforcement",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmet_admin_smartcard_requirements",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a covered administrator lacks the mandated smart-card sign-in control. Otherwise PASS.",
+    "false_positive_notes": "Unavailable cards can block urgent administration. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Unavailable cards can block urgent administration. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate issuance, renewal and recovery arrangements before enforcement.",
+      "Repeat the strong sign-in enforcement review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmet_admin_smartcard_requirements across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-134",
+    "title": "Built-in administrator activation",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_enabled_periods",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an enabled period falls outside a documented emergency window. Otherwise PASS.",
+    "false_positive_notes": "Disabling the only usable recovery account can delay recovery. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Disabling the only usable recovery account can delay recovery. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Confirm an alternate recovery route and restore the approved state.",
+      "Repeat the built-in administrator activation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_enabled_periods across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-135",
+    "title": "Built-in administrator use review",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_use_events",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the approved sign-in review confirms use without an emergency ticket. Otherwise PASS.",
+    "false_positive_notes": "A scheduled restore exercise may account for the use. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A scheduled restore exercise may account for the use. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Investigate unapproved use and exercise the emergency approval process.",
+      "Repeat the built-in administrator use review review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_use_events across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-136",
+    "title": "Read-only controller key rotation governance",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_branch_key_reviews",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a branch controller's dedicated key lifecycle review is overdue. Otherwise PASS.",
+    "false_positive_notes": "Branch retirement can leave historical records in the register. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Branch retirement can leave historical records in the register. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Have identity operations reconcile branch-specific rotation records.",
+      "Repeat the read-only controller key rotation governance review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_branch_key_reviews across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-137",
+    "title": "Administrative policy isolation",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: uncovered_admin_identities",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a dedicated administrator falls outside the approved administrative policy scope. Otherwise PASS.",
+    "false_positive_notes": "Policy inheritance can change sign-in behavior. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Policy inheritance can change sign-in behavior. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate intended OU placement and resulting policies before moving identities.",
+      "Repeat the administrative policy isolation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare uncovered_admin_identities across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-138",
+    "title": "Authentication silo assignments",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_silo_exceptions",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a required administrative silo assignment is absent or unenforced. Otherwise PASS.",
+    "false_positive_notes": "Legacy administration paths may require migration. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Legacy administration paths may require migration. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Trial the approved authentication restrictions on a representative role.",
+      "Repeat the authentication silo assignments review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_silo_exceptions across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-139",
+    "title": "Synchronization infrastructure classification",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unclassified_sync_hosts",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an active directory synchronization host lacks the mandated administrative classification. Otherwise PASS.",
+    "false_positive_notes": "Maintenance windows must cover synchronization availability. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Maintenance windows must cover synchronization availability. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Apply the matching operating and monitoring standard with the hybrid identity team.",
+      "Repeat the synchronization infrastructure classification review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unclassified_sync_hosts across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-140",
+    "title": "Synchronization permission approval",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_sync_permission_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an active connector has permissions beyond its approved synchronization profile. Otherwise PASS.",
+    "false_positive_notes": "Password synchronization or writeback may stop. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Password synchronization or writeback may stop. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate enabled connector features before revising permissions.",
+      "Repeat the synchronization permission approval review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_sync_permission_count across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-141",
+    "title": "Managed service identity adoption",
+    "category": "Privileged accounts & groups",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_service_migrations",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an eligible workload remains on a classic identity beyond the approved migration date. Otherwise PASS.",
+    "false_positive_notes": "Older applications may lack managed identity support. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Older applications may lack managed identity support. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Test managed identity support with the workload owner and schedule migration.",
+      "Repeat the managed service identity adoption review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_service_migrations across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-142",
+    "title": "Managed service identity custody",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_custody_exceptions",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an independent custody review confirms an access exception outside policy. Otherwise PASS.",
+    "false_positive_notes": "Running services may fail after scope changes. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Running services may fail after scope changes. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Have the workload owner reconcile authorized host scope and restart dependencies.",
+      "Repeat the managed service identity custody review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_custody_exceptions across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-143",
+    "title": "Delegated service identity migration approvals",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_migration_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a delegated managed service identity migration lacks independent approval. Otherwise PASS.",
+    "false_positive_notes": "Incomplete migrations can interrupt scheduled workloads. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Incomplete migrations can interrupt scheduled workloads. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate migration ownership and retain a signed completion record.",
+      "Repeat the delegated service identity migration approvals review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_migration_count across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-144",
+    "title": "Administrative service identity separation",
+    "category": "Privileged accounts & groups",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_service_admin_roles",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Privileged access policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the privileged access management review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an automated workload has an unapproved standing administrative role. Otherwise PASS.",
+    "false_positive_notes": "Batch processing can fail after privilege reductions. Confirm applicability against the dated administrative access recertification register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Batch processing can fail after privilege reductions. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Test a dedicated workload role with the application owner.",
+      "Repeat the administrative service identity separation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_service_admin_roles across consecutive approved exports for the same scope. Correlate unexplained changes with the administrative access recertification register and escalate discrepancies to privileged access management.",
+    "references": [
+      "Organization policy: Privileged access policy",
+      "Local evidence: Administrative access recertification register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-145",
+    "title": "Service ticket lifetime",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_service_minutes, maximum_service_minutes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective service ticket lifetime exceeds the approved maximum. Otherwise PASS.",
+    "false_positive_notes": "More frequent renewals can increase authentication traffic. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "More frequent renewals can increase authentication traffic. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Pilot a shorter lifetime with representative long-running jobs.",
+      "Repeat the service ticket lifetime review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_service_minutes, maximum_service_minutes across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-146",
+    "title": "User ticket lifetime",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_user_minutes, maximum_user_minutes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective user ticket lifetime exceeds the approved maximum. Otherwise PASS.",
+    "false_positive_notes": "Disconnected clients may need to reauthenticate sooner. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Disconnected clients may need to reauthenticate sooner. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Validate interactive and remote sign-in continuity before adjustment.",
+      "Repeat the user ticket lifetime review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_user_minutes, maximum_user_minutes across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-147",
+    "title": "Renewal duration",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_renewal_days, maximum_renewal_days",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the configured renewal interval exceeds the approved limit. Otherwise PASS.",
+    "false_positive_notes": "Persistent sessions can require earlier sign-in. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Persistent sessions can require earlier sign-in. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review session expectations with operations and test shortened renewal.",
+      "Repeat the renewal duration review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_renewal_days, maximum_renewal_days across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-148",
+    "title": "Clock tolerance",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_skew_minutes, maximum_skew_minutes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective tolerance exceeds policy. Otherwise PASS.",
+    "false_positive_notes": "Unsynchronized devices can lose access. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Unsynchronized devices can lose access. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Verify time synchronization across sites before tightening tolerance.",
+      "Repeat the clock tolerance review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_skew_minutes, maximum_skew_minutes across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-149",
+    "title": "Legacy encryption retirement",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: expired_legacy_algorithm_exceptions",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a legacy algorithm remains permitted beyond its approved retirement date. Otherwise PASS.",
+    "false_positive_notes": "Older applications may reject modern encryption. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Older applications may reject modern encryption. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Migrate incompatible workloads and test supported encryption policy in stages.",
+      "Repeat the legacy encryption retirement review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare expired_legacy_algorithm_exceptions across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-150",
+    "title": "Kerberos armoring readiness",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmet_armoring_requirements",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a supported in-scope service fails its assigned armoring requirement. Otherwise PASS.",
+    "false_positive_notes": "Mixed-version deployments may require a transition period. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Mixed-version deployments may require a transition period. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Pilot the approved policy on supported clients and services.",
+      "Repeat the kerberos armoring readiness review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmet_armoring_requirements across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-151",
+    "title": "Authorization data validation",
+    "category": "Kerberos",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: validation_policy_deviations",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an effective ticket validation policy diverges from the approved release profile. Otherwise PASS.",
+    "false_positive_notes": "Application authorization may change. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Application authorization may change. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Verify supported release behavior with authentication engineering and stage the correction.",
+      "Repeat the authorization data validation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare validation_policy_deviations across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-152",
+    "title": "Claims policy consistency",
+    "category": "Kerberos",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_claims_policy_differences",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Kerberos service baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the authentication engineering review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when effective claims settings differ from the approved resource policy. Otherwise PASS.",
+    "false_positive_notes": "A policy change can alter access decisions. Confirm applicability against the dated authentication policy change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A policy change can alter access decisions. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Test claims-based resource access with representative business roles.",
+      "Repeat the claims policy consistency review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_claims_policy_differences across consecutive approved exports for the same scope. Correlate unexplained changes with the authentication policy change register and escalate discrepancies to authentication engineering.",
+    "references": [
+      "Organization policy: Kerberos service baseline",
+      "Local evidence: Authentication policy change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-153",
+    "title": "Key registration change authorization",
+    "category": "Shadow credentials & key trust",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_key_changes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Key enrollment policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity assurance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a key registration change has no matching enrollment or recovery approval after reconciliation. Otherwise PASS.",
+    "false_positive_notes": "Device re-enrollment can generate several related changes. Confirm applicability against the dated key registration audit register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Device re-enrollment can generate several related changes. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Investigate the change with the enrollment owner and verify legitimate sign-in alternatives.",
+      "Repeat the key registration change authorization review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_key_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the key registration audit register and escalate discrepancies to identity assurance.",
+    "references": [
+      "Organization policy: Key enrollment policy",
+      "Local evidence: Key registration audit register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-154",
+    "title": "Key registration administration review",
+    "category": "Shadow credentials & key trust",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_key_permission_reviews",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Key enrollment policy"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity assurance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the independent administration review for protected key registrations is overdue. Otherwise PASS.",
+    "false_positive_notes": "Device provisioning depends on authorized enrollment services. Confirm applicability against the dated key registration audit register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Device provisioning depends on authorized enrollment services. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Recertify key registration administration with the identity assurance team.",
+      "Repeat the key registration administration review review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_key_permission_reviews across consecutive approved exports for the same scope. Correlate unexplained changes with the key registration audit register and escalate discrepancies to identity assurance.",
+    "references": [
+      "Organization policy: Key enrollment policy",
+      "Local evidence: Key registration audit register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-155",
+    "title": "Password history minimum",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_history, required_history",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective password history count falls below policy. Otherwise PASS.",
+    "false_positive_notes": "Users may need additional support during resets. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Users may need additional support during resets. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Pilot the approved history setting across affected policy scopes.",
+      "Repeat the password history minimum review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_history, required_history across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-156",
+    "title": "Minimum change interval",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_min_hours, minimum_hours",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective minimum change interval falls below the organizational requirement. Otherwise PASS.",
+    "false_positive_notes": "Users may be unable to correct a recently changed password. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Users may be unable to correct a recently changed password. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review self-service and helpdesk workflows before changing the minimum.",
+      "Repeat the minimum change interval review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_min_hours, minimum_hours across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-157",
+    "title": "Maximum age policy",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_age_mode, approved_age_mode, effective_days, approved_days",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective expiry mode or required interval differs from the approved population policy. Otherwise PASS.",
+    "false_positive_notes": "Enabling expiry broadly can create a surge in reset requests. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Enabling expiry broadly can create a surge in reset requests. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile expiry settings with strong authentication and recovery controls.",
+      "Repeat the maximum age policy review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_age_mode, approved_age_mode, effective_days, approved_days across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-158",
+    "title": "Lockout duration consistency",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_duration_mode, effective_minutes, approved_duration_mode, approved_minutes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the modes differ or, for timed unlock, the effective and approved minutes differ. Otherwise PASS.",
+    "false_positive_notes": "Long lockouts increase user downtime. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Long lockouts increase user downtime. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Confirm helpdesk availability and test the approved duration on a pilot.",
+      "Repeat the lockout duration consistency review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_duration_mode, effective_minutes, approved_duration_mode, approved_minutes across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-159",
+    "title": "Lockout observation window",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: effective_window_minutes, approved_window_minutes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective counter reset window differs from the authorized value. Otherwise PASS.",
+    "false_positive_notes": "Automated clients can retry obsolete configurations. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Automated clients can retry obsolete configurations. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Validate the window with the support team and monitor lockout volume.",
+      "Repeat the lockout observation window review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare effective_window_minutes, approved_window_minutes across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-160",
+    "title": "Resultant password policy assignment",
+    "category": "Password policy & account hygiene",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unexpected_resultant_policy_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective password policy differs from the population assignment plan. Otherwise PASS.",
+    "false_positive_notes": "A different resultant policy can change expiry and lockout behavior. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A different resultant policy can change expiry and lockout behavior. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile overlapping policy assignments and verify resultant policy on a pilot.",
+      "Repeat the resultant password policy assignment review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unexpected_resultant_policy_count across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-161",
+    "title": "Never-used active accounts",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: past_grace_unused_accounts",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an active account remains unused beyond the approved onboarding period. Otherwise PASS.",
+    "false_positive_notes": "Delayed start dates can explain inactivity. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Delayed start dates can explain inactivity. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Confirm start dates and reconcile pending provisioning with HR.",
+      "Repeat the never-used active accounts review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare past_grace_unused_accounts across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-162",
+    "title": "Expired enabled accounts",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: enabled_past_expiry_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an enabled identity remains past its approved expiry and retirement grace period. Otherwise PASS.",
+    "false_positive_notes": "Enabled status alone does not establish successful sign-in. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Enabled status alone does not establish successful sign-in. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Review contract extensions and complete the retirement workflow.",
+      "Repeat the expired enabled accounts review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare enabled_past_expiry_count across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-163",
+    "title": "Inactive managed computers",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: inactive_devices_beyond_threshold_and_lag",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a managed computer exceeds the inactivity threshold plus the reporting lag allowance. Otherwise PASS.",
+    "false_positive_notes": "Stored emergency devices may remain offline. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Stored emergency devices may remain offline. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile device inventory with asset owners before retirement.",
+      "Repeat the inactive managed computers review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare inactive_devices_beyond_threshold_and_lag across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-164",
+    "title": "Human and service identity separation",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: dual_use_accounts_without_exception",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an account serves both a person and an automated workload without approval. Otherwise PASS.",
+    "false_positive_notes": "Service ownership changes can interrupt jobs. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Service ownership changes can interrupt jobs. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Assign the workload a dedicated supported identity and test continuity.",
+      "Repeat the human and service identity separation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare dual_use_accounts_without_exception across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-165",
+    "title": "General expiry exemptions",
+    "category": "Password policy & account hygiene",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: expired_exemption_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Account lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the identity operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a human account retains a non-expiry exception after its authorization ends. Otherwise PASS.",
+    "false_positive_notes": "Policy changes can trigger immediate expiry. Confirm applicability against the dated account lifecycle register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Policy changes can trigger immediate expiry. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile exemptions against the current authentication policy.",
+      "Repeat the general expiry exemptions review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare expired_exemption_count across consecutive approved exports for the same scope. Correlate unexplained changes with the account lifecycle register and escalate discrepancies to identity operations.",
+    "references": [
+      "Organization policy: Account lifecycle baseline",
+      "Local evidence: Account lifecycle register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-166",
+    "title": "Legacy and Windows LAPS schema readiness",
+    "category": "LAPS",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: missing_required_schema_features",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Local administrator password management baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the endpoint security review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the reviewed schema lacks a feature required by the approved rollout profile. Otherwise PASS.",
+    "false_positive_notes": "Schema changes have forest-wide effects. Confirm applicability against the dated endpoint management compliance register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Schema changes have forest-wide effects. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Validate the selected product generation and coordinate schema readiness.",
+      "Repeat the legacy and windows laps schema readiness review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare missing_required_schema_features across consecutive approved exports for the same scope. Correlate unexplained changes with the endpoint management compliance register and escalate discrepancies to endpoint security.",
+    "references": [
+      "Organization policy: Local administrator password management baseline",
+      "Local evidence: Endpoint management compliance register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-167",
+    "title": "LAPS rotation deadlines",
+    "category": "LAPS",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_devices_with_recent_checkin",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Local administrator password management baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the endpoint security review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an online eligible device exceeds its approved rotation deadline and grace period. Otherwise PASS.",
+    "false_positive_notes": "Offline endpoints need a separate remediation window. Confirm applicability against the dated endpoint management compliance register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Offline endpoints need a separate remediation window. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Review endpoint processing failures and verify a fresh success record.",
+      "Repeat the laps rotation deadlines review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_devices_with_recent_checkin across consecutive approved exports for the same scope. Correlate unexplained changes with the endpoint management compliance register and escalate discrepancies to endpoint security.",
+    "references": [
+      "Organization policy: Local administrator password management baseline",
+      "Local evidence: Endpoint management compliance register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-168",
+    "title": "LAPS encryption coverage",
+    "category": "LAPS",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmet_encryption_requirements",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Local administrator password management baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the endpoint security review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when eligible endpoints lack required encrypted backup coverage. Otherwise PASS.",
+    "false_positive_notes": "The recovery team may need new access procedures. Confirm applicability against the dated endpoint management compliance register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "The recovery team may need new access procedures. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Confirm recovery roles and test encrypted backups on a pilot.",
+      "Repeat the laps encryption coverage review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmet_encryption_requirements across consecutive approved exports for the same scope. Correlate unexplained changes with the endpoint management compliance register and escalate discrepancies to endpoint security.",
+    "references": [
+      "Organization policy: Local administrator password management baseline",
+      "Local evidence: Endpoint management compliance register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-169",
+    "title": "Controller recovery backup coverage",
+    "category": "LAPS",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: missing_required_dsrm_backups",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Local administrator password management baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the endpoint security review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a supported DC lacks a current required recovery-account backup confirmation. Otherwise PASS.",
+    "false_positive_notes": "Recovery processes differ across supported server versions. Confirm applicability against the dated endpoint management compliance register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Recovery processes differ across supported server versions. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile controller coverage and verify the recovery procedure with the custodian.",
+      "Repeat the controller recovery backup coverage review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare missing_required_dsrm_backups across consecutive approved exports for the same scope. Correlate unexplained changes with the endpoint management compliance register and escalate discrepancies to endpoint security.",
+    "references": [
+      "Organization policy: Local administrator password management baseline",
+      "Local evidence: Endpoint management compliance register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-170",
+    "title": "LAPS access recertification",
+    "category": "LAPS",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_recovery_roles",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Local administrator password management baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the endpoint security review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the recovery access review confirms an unapproved role. Otherwise PASS.",
+    "false_positive_notes": "Emergency endpoint support can be delayed. Confirm applicability against the dated endpoint management compliance register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Emergency endpoint support can be delayed. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Recertify recovery duties and verify support coverage after changes.",
+      "Repeat the laps access recertification review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_recovery_roles across consecutive approved exports for the same scope. Correlate unexplained changes with the endpoint management compliance register and escalate discrepancies to endpoint security.",
+    "references": [
+      "Organization policy: Local administrator password management baseline",
+      "Local evidence: Endpoint management compliance register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-171",
+    "title": "Trust direction approval",
+    "category": "Trusts",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_directions",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Trust lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the inter-organization identity team review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when effective direction differs from the approved bilateral agreement. Otherwise PASS.",
+    "false_positive_notes": "External application access may depend on the current direction. Confirm applicability against the dated partner access approval register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "External application access may depend on the current direction. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile access requirements with both organizations and test business workflows.",
+      "Repeat the trust direction approval review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_directions across consecutive approved exports for the same scope. Correlate unexplained changes with the partner access approval register and escalate discrepancies to inter-organization identity team.",
+    "references": [
+      "Organization policy: Trust lifecycle baseline",
+      "Local evidence: Partner access approval register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-172",
+    "title": "Trust type and transitivity",
+    "category": "Trusts",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_type_or_transitivity_count",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Trust lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the inter-organization identity team review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the type or transitivity diverges from the approved architecture. Otherwise PASS.",
+    "false_positive_notes": "Cross-domain services can lose access. Confirm applicability against the dated partner access approval register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Cross-domain services can lose access. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Review the relationship design and validate dependencies in a pilot.",
+      "Repeat the trust type and transitivity review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_type_or_transitivity_count across consecutive approved exports for the same scope. Correlate unexplained changes with the partner access approval register and escalate discrepancies to inter-organization identity team.",
+    "references": [
+      "Organization policy: Trust lifecycle baseline",
+      "Local evidence: Partner access approval register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-173",
+    "title": "Trust rotation recency",
+    "category": "Trusts",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_rotations_without_exception",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Trust lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the inter-organization identity team review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a recorded rotation exceeds its policy interval without a current exception. Otherwise PASS.",
+    "false_positive_notes": "Uncoordinated maintenance may interrupt partner access. Confirm applicability against the dated partner access approval register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Uncoordinated maintenance may interrupt partner access. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Coordinate relationship health review with the partner before maintenance.",
+      "Repeat the trust rotation recency review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_rotations_without_exception across consecutive approved exports for the same scope. Correlate unexplained changes with the partner access approval register and escalate discrepancies to inter-organization identity team.",
+    "references": [
+      "Organization policy: Trust lifecycle baseline",
+      "Local evidence: Partner access approval register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-174",
+    "title": "Retired partner relationships",
+    "category": "Trusts",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: confirmed_retired_active_relationships",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Trust lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the inter-organization identity team review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a live relationship belongs to a partner formally confirmed retired. Otherwise PASS.",
+    "false_positive_notes": "A temporary outage does not establish retirement. Confirm applicability against the dated partner access approval register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A temporary outage does not establish retirement. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Verify remaining dependencies and agree on a retirement window.",
+      "Repeat the retired partner relationships review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare confirmed_retired_active_relationships across consecutive approved exports for the same scope. Correlate unexplained changes with the partner access approval register and escalate discrepancies to inter-organization identity team.",
+    "references": [
+      "Organization policy: Trust lifecycle baseline",
+      "Local evidence: Partner access approval register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-175",
+    "title": "Foreign membership sponsorship",
+    "category": "Trusts",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: expired_foreign_sponsorships",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Trust lifecycle baseline"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the inter-organization identity team review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a foreign membership persists after sponsorship expires. Otherwise PASS.",
+    "false_positive_notes": "Outsourced support may need approved renewal. Confirm applicability against the dated partner access approval register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Outsourced support may need approved renewal. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile partner access with the contract owner.",
+      "Repeat the foreign membership sponsorship review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare expired_foreign_sponsorships across consecutive approved exports for the same scope. Correlate unexplained changes with the partner access approval register and escalate discrepancies to inter-organization identity team.",
+    "references": [
+      "Organization policy: Trust lifecycle baseline",
+      "Local evidence: Partner access approval register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-176",
+    "title": "Exchange split-permission governance",
+    "category": "Exchange, legacy & misc",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_role_model_differences",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the effective administration model differs from the approved separation of duties. Otherwise PASS.",
+    "false_positive_notes": "Recipient provisioning can depend on the current role model. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Recipient provisioning can depend on the current role model. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate Exchange administration workflows before reconciling delegated responsibilities.",
+      "Repeat the exchange split-permission governance review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_role_model_differences across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-177",
+    "title": "Legacy trust retirement",
+    "category": "Exchange, legacy & misc",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_legacy_trusts",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a legacy relationship remains active after the approved retirement deadline. Otherwise PASS.",
+    "false_positive_notes": "Older applications may require transition support. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Older applications may require transition support. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Confirm migration with partner teams and test replacement access.",
+      "Repeat the legacy trust retirement review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_legacy_trusts across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-178",
+    "title": "Unsupported member systems",
+    "category": "Exchange, legacy & misc",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unsupported_active_devices",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a managed active device has passed its documented support window including licensed extensions. Otherwise PASS.",
+    "false_positive_notes": "Older applications may require replacement. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Older applications may require replacement. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Agree a supported upgrade or retirement date with the application owner.",
+      "Repeat the unsupported member systems review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unsupported_active_devices across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-179",
+    "title": "Controller printer publication",
+    "category": "Exchange, legacy & misc",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_controller_printer_publications",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a domain controller has an unapproved active printer publication. Otherwise PASS.",
+    "false_positive_notes": "Clients may still reference an old queue. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Clients may still reference an old queue. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Confirm the actual print service owner and remove stale publications through change control.",
+      "Repeat the controller printer publication review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_controller_printer_publications across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-180",
+    "title": "Pre-staged device lifecycle",
+    "category": "Exchange, legacy & misc",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: overdue_prestaged_devices",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when unused staged devices remain beyond the approved provisioning period. Otherwise PASS.",
+    "false_positive_notes": "Bulk deployments can have long staging periods. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Bulk deployments can have long staging periods. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Reconcile with deployment jobs and retire abandoned reservations.",
+      "Repeat the pre-staged device lifecycle review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare overdue_prestaged_devices across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-181",
+    "title": "Service publication ownership",
+    "category": "Exchange, legacy & misc",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 3,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: active_publications_without_owner",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a managed service publication lacks a current accountable owner. Otherwise PASS.",
+    "false_positive_notes": "Applications may depend on service discovery. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Applications may depend on service discovery. Check affected workflows in a pilot scope.",
+    "remediation_steps": [
+      "Assign an owner or retire the publication after validating consumers.",
+      "Repeat the service publication ownership review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare active_publications_without_owner across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-182",
+    "title": "Confidential schema governance",
+    "category": "Exchange, legacy & misc",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unapproved_confidential_schema_changes",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Legacy platform retirement plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the platform governance review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the schema review confirms an unapproved change to confidential data handling. Otherwise PASS.",
+    "false_positive_notes": "Synchronization scope can change. Confirm applicability against the dated platform software and schema register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Synchronization scope can change. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Have the data steward validate protection requirements and review dependent applications.",
+      "Repeat the confidential schema governance review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unapproved_confidential_schema_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the platform software and schema register and escalate discrepancies to platform governance.",
+    "references": [
+      "Organization policy: Legacy platform retirement plan",
+      "Local evidence: Platform software and schema register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-183",
+    "title": "Protected descriptor change reconciliation",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_protected_descriptor_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a protected administrative descriptor change lacks an approved maintenance record. Otherwise PASS.",
+    "false_positive_notes": "Routine maintenance may produce related propagation events. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Routine maintenance may produce related propagation events. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Escalate the deviation and verify the last approved state with directory engineering.",
+      "Repeat the protected descriptor change reconciliation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_protected_descriptor_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-184",
+    "title": "Ticket service change reconciliation",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_ticket_service_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when ticket service account changes remain unmatched after the planned rotation window. Otherwise PASS.",
+    "false_positive_notes": "Scheduled rotations can span several sites. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Scheduled rotations can span several sites. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Correlate the change with approved identity maintenance and initiate incident triage if unexplained.",
+      "Repeat the ticket service change reconciliation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_ticket_service_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-185",
+    "title": "Domain policy ownership change review",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_domain_acl_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a domain security policy ownership or access change lacks an approved record. Otherwise PASS.",
+    "false_positive_notes": "Delegation maintenance can generate related changes. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Delegation maintenance can generate related changes. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Validate the change with the domain owner and preserve the signed review.",
+      "Repeat the domain policy ownership change review review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_domain_acl_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-186",
+    "title": "Privileged membership change reconciliation",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_admin_membership_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a protected membership change lacks authorization after just-in-time records are reconciled. Otherwise PASS.",
+    "false_positive_notes": "Time-limited assignments can generate paired events. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Time-limited assignments can generate paired events. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Compare the approval window with recorded timing and escalate unexplained changes.",
+      "Repeat the privileged membership change reconciliation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_admin_membership_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-187",
+    "title": "Controller policy change reconciliation",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_controller_policy_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a change to a policy applied to controllers lacks an approved release. Otherwise PASS.",
+    "false_positive_notes": "A single release may affect several policy objects. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "A single release may affect several policy objects. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile the deployment record with the policy owner and review resulting configuration.",
+      "Repeat the controller policy change reconciliation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_controller_policy_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-188",
+    "title": "Migration history change review",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_identity_history_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when an identity history change falls outside an approved migration. Otherwise PASS.",
+    "false_positive_notes": "Cross-domain migrations can legitimately retain history. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Cross-domain migrations can legitimately retain history. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Reconcile migration records and refer unexplained changes to incident response.",
+      "Repeat the migration history change review review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_identity_history_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-189",
+    "title": "Delegation change reconciliation",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unmatched_delegation_changes, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when a delegation policy change lacks an authorized maintenance record. Otherwise PASS.",
+    "false_positive_notes": "Service migrations may introduce short-lived changes. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Service migrations may introduce short-lived changes. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Have the service and identity owners independently confirm the change.",
+      "Repeat the delegation change reconciliation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unmatched_delegation_changes across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-190",
+    "title": "Controller inventory reconciliation",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unknown_controller_registrations, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the independently reconciled inventory confirms an unapproved controller registration. Otherwise PASS.",
+    "false_positive_notes": "Promotion and decommissioning records can arrive late. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "Promotion and decommissioning records can arrive late. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Preserve the review evidence and escalate to the directory incident lead.",
+      "Repeat the controller inventory reconciliation review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unknown_controller_registrations across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-REV-191",
+    "title": "Controller authentication integrity monitoring",
+    "category": "Indicators of compromise / anomalies",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Local review export: unresolved_integrity_alerts, change_window_utc, originating_system_reviewed",
+      "Local scope manifest: owner_approval, observed_at_utc, scope_id, applicable_count, reviewed_count, baseline_revision, valid_until_utc",
+      "Local baseline: Change authorization and incident response plan"
+    ],
+    "ldap_filter": null,
+    "logic": "Use the security operations review for the selected scope and baseline revision. Return NOT_EVALUATED for an absent approval, stale export, missing requirement, empty scope or incomplete coverage. FAIL when the approved endpoint monitoring review confirms unresolved authentication integrity alerts on controllers. Otherwise PASS.",
+    "false_positive_notes": "An integrity alert alone cannot establish a specific compromise. Confirm applicability against the dated reconciled directory change register and reconcile approved exceptions before interpreting this result.",
+    "impact_of_fix": "An integrity alert alone cannot establish a specific compromise. Verify continuity of the affected service before approving the rollout.",
+    "remediation_steps": [
+      "Triage alerts with the incident lead and preserve the supported diagnostic record.",
+      "Repeat the controller authentication integrity monitoring review on a fresh export and record the outcome."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare unresolved_integrity_alerts across consecutive approved exports for the same scope. Correlate unexplained changes with the reconciled directory change register and escalate discrepancies to security operations.",
+    "references": [
+      "Organization policy: Change authorization and incident response plan",
+      "Local evidence: Reconciled directory change register"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  }
+]

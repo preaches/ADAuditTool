@@ -1,0 +1,3117 @@
+[
+  {
+    "id": "ADS-MON-001",
+    "title": "Effective audit coverage for Credential Validation",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Credential Validation",
+      "Operator baseline: required outcomes for Credential Validation"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Credential Validation with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Authentication traffic can increase Security log volume.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Credential Validation on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4776 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-002",
+    "title": "Effective audit coverage for Kerberos Service Ticket Operations",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Kerberos Service Ticket Operations",
+      "Operator baseline: required outcomes for Kerberos Service Ticket Operations"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Kerberos Service Ticket Operations with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Busy applications generate substantial ticket audit traffic.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Kerberos Service Ticket Operations on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4769 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-003",
+    "title": "Effective audit coverage for Kerberos Authentication Service",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Kerberos Authentication Service",
+      "Operator baseline: required outcomes for Kerberos Authentication Service"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Kerberos Authentication Service with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Sign-in peaks can raise collector ingestion volume.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Kerberos Authentication Service on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4768 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-004",
+    "title": "Effective audit coverage for Directory Service Changes",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Directory Service Changes",
+      "Operator baseline: required outcomes for Directory Service Changes"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Directory Service Changes with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Selected directory changes can include sensitive attribute values in the Security log.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Directory Service Changes on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 5136 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-005",
+    "title": "Effective audit coverage for Directory Service Access",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Directory Service Access",
+      "Operator baseline: required outcomes for Directory Service Access"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Directory Service Access with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Broad object audit scope can generate high event volume.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Directory Service Access on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4662 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-006",
+    "title": "Effective audit coverage for Security Group Management",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Security Group Management",
+      "Operator baseline: required outcomes for Security Group Management"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Security Group Management with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Forwarders must retain group change events throughout the investigation window.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Security Group Management on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4728 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-007",
+    "title": "Effective audit coverage for User Account Management",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / User Account Management",
+      "Operator baseline: required outcomes for User Account Management"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for User Account Management with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Account management events contain account identifiers subject to log access controls.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for User Account Management on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4720 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-008",
+    "title": "Effective audit coverage for Logon",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Logon",
+      "Operator baseline: required outcomes for Logon"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Logon with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "High logon volume may accelerate log rollover.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Logon on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4624 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-009",
+    "title": "Effective audit coverage for Special Logon",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Special Logon",
+      "Operator baseline: required outcomes for Special Logon"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Special Logon with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Routine service sign-ins may increase alert volume.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Special Logon on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4672 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-010",
+    "title": "Effective audit coverage for Process Creation",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-DC effective advanced audit policy / Process Creation",
+      "Operator baseline: required outcomes for Process Creation"
+    ],
+    "ldap_filter": null,
+    "logic": "For each DC compare the effective success/failure outcome set for Process Creation with the independently approved required outcomes. FAIL when a required outcome is missing. PASS when all are present. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Process creation events may increase ingestion and storage significantly.",
+    "remediation_steps": [
+      "Pilot the required audit outcomes for Process Creation on a representative DC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Sample Security event 4688 after a corresponding authorized activity. Absence in a quiet interval does not establish disabled auditing.",
+    "references": [
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-001",
+    "title": "Debug programs assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeDebugPrivilege",
+      "Operator export: effective SeDebugPrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeDebugPrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Debugging and diagnostics tools may lose access.",
+    "remediation_steps": [
+      "Reconcile SeDebugPrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-002",
+    "title": "Back up files and directories assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeBackupPrivilege",
+      "Operator export: effective SeBackupPrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeBackupPrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Backup jobs can fail when run with an unapproved service identity.",
+    "remediation_steps": [
+      "Reconcile SeBackupPrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-003",
+    "title": "Restore files and directories assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeRestorePrivilege",
+      "Operator export: effective SeRestorePrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeRestorePrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Recovery operators may lose their ability to restore protected files.",
+    "remediation_steps": [
+      "Reconcile SeRestorePrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-004",
+    "title": "Take ownership assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeTakeOwnershipPrivilege",
+      "Operator export: effective SeTakeOwnershipPrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeTakeOwnershipPrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Recovery and ownership repair procedures may need updates.",
+    "remediation_steps": [
+      "Reconcile SeTakeOwnershipPrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-005",
+    "title": "Load and unload device drivers assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeLoadDriverPrivilege",
+      "Operator export: effective SeLoadDriverPrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeLoadDriverPrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Device-management operations can fail.",
+    "remediation_steps": [
+      "Reconcile SeLoadDriverPrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-006",
+    "title": "Impersonate a client after authentication assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeImpersonatePrivilege",
+      "Operator export: effective SeImpersonatePrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeImpersonatePrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Services using client impersonation can fail.",
+    "remediation_steps": [
+      "Reconcile SeImpersonatePrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-007",
+    "title": "Enable delegation assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeEnableDelegationPrivilege",
+      "Operator export: effective SeEnableDelegationPrivilege assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeEnableDelegationPrivilege to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Delegation administration workflows may need a new operator role.",
+    "remediation_steps": [
+      "Reconcile SeEnableDelegationPrivilege with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-008",
+    "title": "Allow local logon assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeInteractiveLogonRight",
+      "Operator export: effective SeInteractiveLogonRight assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeInteractiveLogonRight to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Console recovery access can be interrupted.",
+    "remediation_steps": [
+      "Reconcile SeInteractiveLogonRight with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-009",
+    "title": "Allow Remote Desktop logon assignments on DCs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPO:GptTmpl.inf/[Privilege Rights]/SeRemoteInteractiveLogonRight",
+      "Operator export: effective SeRemoteInteractiveLogonRight assignments",
+      "Operator baseline: approved assignment SID set"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare resolved effective assignment SIDs for SeRemoteInteractiveLogonRight to the approved set. FAIL for an out-of-policy assignment. Record incomplete resolution as NOT_EVALUATED. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "An administrator could lose the remote recovery channel.",
+    "remediation_steps": [
+      "Reconcile SeRemoteInteractiveLogonRight with its owner and pilot the approved assignment in the governing policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "https://learn.microsoft.com/en-us/azure/governance/policy/samples/guest-configuration-baseline-windows",
+      "Microsoft Learn: User Rights Assignment"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-010",
+    "title": "Restricted Groups membership",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Restricted Groups",
+      "Operator baseline: Restricted Groups"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective membership includes an unapproved group. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Workloads can lose group-derived access.",
+    "remediation_steps": [
+      "Reconcile the desired restricted membership with service owners.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-011",
+    "title": "Local administrator assignment by policy",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Local Users and Groups",
+      "Operator baseline: Local Users and Groups"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the resulting administrators membership exceeds the system role baseline. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Removing an existing service administrator can interrupt maintenance.",
+    "remediation_steps": [
+      "Reconcile restricted groups and preference-based assignments together.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-012",
+    "title": "LSA protection",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective LSA protection",
+      "Operator baseline: LSA protection"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective protection is disabled on a supported system requiring it. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Incompatible authentication extensions can stop working.",
+    "remediation_steps": [
+      "Pilot protected LSA with compatible authentication providers.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-013",
+    "title": "Credential Guard",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Credential Guard",
+      "Operator baseline: Credential Guard"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the approved policy requires the feature and effective status shows it is disabled. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Credential delegation and legacy authentication can change.",
+    "remediation_steps": [
+      "Validate hardware eligibility and pilot the approved virtualization-based settings.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-014",
+    "title": "WDigest credential caching",
+    "category": "Group Policy & SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective WDigest credential caching",
+      "Operator baseline: WDigest credential caching"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective reusable credential caching is enabled. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Older applications using WDigest may require replacement.",
+    "remediation_steps": [
+      "Disable caching under the approved compatibility plan.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-015",
+    "title": "LLMNR policy",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective LLMNR",
+      "Operator baseline: LLMNR"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective LLMNR use exceeds the approved DNS resolution policy. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Single-label hostname resolution can change.",
+    "remediation_steps": [
+      "Resolve naming dependencies and pilot the approved multicast policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-016",
+    "title": "NetBIOS name resolution",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective NetBIOS over TCP/IP",
+      "Operator baseline: NetBIOS over TCP/IP"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when an in-scope interface retains a prohibited NetBIOS configuration. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Legacy name resolution can stop working.",
+    "remediation_steps": [
+      "Review effective interface and DHCP policy with network operations.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-017",
+    "title": "Multicast DNS policy",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective multicast DNS",
+      "Operator baseline: multicast DNS"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when mDNS is enabled for interfaces or services outside the site baseline. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Local discovery workflows may fail.",
+    "remediation_steps": [
+      "Review application discovery requirements before restricting mDNS.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-018",
+    "title": "WPAD policy",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective proxy autodiscovery",
+      "Operator baseline: proxy autodiscovery"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when proxy autodiscovery is active beyond approved managed network scopes. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Browser and service Internet proxy selection can change.",
+    "remediation_steps": [
+      "Coordinate the managed proxy policy with network owners.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-019",
+    "title": "PowerShell script block logging",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Windows PowerShell script block logging",
+      "Operator baseline: Windows PowerShell script block logging"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when required script block logging is disabled. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Logs can contain sensitive script data.",
+    "remediation_steps": [
+      "Pilot protected log collection and enable the approved logging settings.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-020",
+    "title": "PowerShell module logging",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Windows PowerShell module logging",
+      "Operator baseline: Windows PowerShell module logging"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the effective module list omits a required module. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Verbose modules can create high log volumes.",
+    "remediation_steps": [
+      "Add required modules to the approved logging scope.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-021",
+    "title": "PowerShell transcription",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective PowerShell transcription",
+      "Operator baseline: PowerShell transcription"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when required transcription is disabled or its destination fails the approved access review. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Transcripts may contain credentials supplied by other software.",
+    "remediation_steps": [
+      "Restrict the destination and pilot transcription on the intended hosts.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-022",
+    "title": "Firewall profile activation",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Windows Defender Firewall profile activation",
+      "Operator baseline: Windows Defender Firewall profile activation"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when any required profile is disabled. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Incorrect policy can interrupt domain services.",
+    "remediation_steps": [
+      "Confirm management and replication exceptions and pilot profile activation.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-023",
+    "title": "Automatic media execution",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective AutoRun and AutoPlay",
+      "Operator baseline: AutoRun and AutoPlay"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective media behavior permits automatic execution outside approved policy. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Media workflows may require user action.",
+    "remediation_steps": [
+      "Pilot the removable media execution baseline.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-024",
+    "title": "RDP network level authentication",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective Remote Desktop Network Level Authentication",
+      "Operator baseline: Remote Desktop Network Level Authentication"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a host accepting RDP lacks required network level authentication. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Older recovery clients may lose access.",
+    "remediation_steps": [
+      "Validate compatible administration clients before requiring NLA.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-025",
+    "title": "Cached interactive logons",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective cached interactive logons",
+      "Operator baseline: cached interactive logons"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective cached-logon count exceeds the approved host role limit. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Disconnected administrators may lose sign-in capability.",
+    "remediation_steps": [
+      "Choose a role-specific limit after validating disconnected access requirements.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-026",
+    "title": "User Account Control",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective User Account Control",
+      "Operator baseline: User Account Control"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when effective UAC behavior is weaker than the signed role-specific baseline. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Legacy administration software may require explicit elevation.",
+    "remediation_steps": [
+      "Review elevation-dependent administration workflows before correcting the policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-027",
+    "title": "Application control enforcement",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: per-device effective AppLocker or App Control for Business",
+      "Operator baseline: AppLocker or App Control for Business"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when no approved enforcement policy applies where enforcement is required. PASS when the entire applicable scope matches the baseline. Require an effective result including supported OS and applicability. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Incomplete allow rules can block administrative recovery tools.",
+    "remediation_steps": [
+      "Stage the approved allow policy in audit mode before enforcing it.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-001",
+    "title": "Print Spooler state",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: Spooler running state",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when Spooler is running on a DC whose baseline prohibits it. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "DC-hosted printing workflows will stop.",
+    "remediation_steps": [
+      "Validate printing dependencies before disabling the unneeded service.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-002",
+    "title": "SMB signing requirement",
+    "category": "Domain controllers hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective inbound SMB signing requirement",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when inbound signing is optional where required. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Old SMB clients may fail to connect.",
+    "remediation_steps": [
+      "Confirm client compatibility and pilot inbound signing.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-003",
+    "title": "SMBv1 server support",
+    "category": "Domain controllers hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: SMBv1 server component state",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the legacy SMBv1 server component is active. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Legacy file transfer workflows can stop.",
+    "remediation_steps": [
+      "Remove the dependency on SMBv1 and stage removal of the component.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-004",
+    "title": "LDAP server signing",
+    "category": "Domain controllers hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective LDAP server signing policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the effective signing policy falls below the approved requirement. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Unsigned directory clients can lose access.",
+    "remediation_steps": [
+      "Identify incompatible directory applications through existing telemetry and pilot policy changes.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Review Directory Service 2886 for permissive configuration, 2887 for permitted unsigned binds and 2888 for rejected binds. Check 2889 where diagnostics already exist.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register",
+      "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing",
+      "https://www.semperis.com/blog/purple-knight-azure-security-indicators/"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "Purple Knight:NEEDS_VERIFICATION"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-005",
+    "title": "LDAP channel binding",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective LDAP channel binding policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the binding policy is weaker than the approved requirement for the build. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Incompatible TLS directory clients can stop authenticating.",
+    "remediation_steps": [
+      "Validate client compatibility and deploy the approved requirement in stages.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-006",
+    "title": "NTLM audit coverage",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective NTLM audit mode",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when expected auditing for an allowed NTLM path is disabled. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Event volume and storage requirements may rise.",
+    "remediation_steps": [
+      "Enable the approved NTLM audit scope and validate event forwarding.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-007",
+    "title": "NTLM restrictions",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective NTLM restriction policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the effective restriction or exception set exceeds the approved compatibility list. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Authentication can fail for legacy services.",
+    "remediation_steps": [
+      "Remove expired exceptions after testing the dependent services.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-008",
+    "title": "Remote SAM access restriction",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective remote SAM access policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when remote access exceeds the approved role-based policy. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Inventory and operations tools may lose access.",
+    "remediation_steps": [
+      "Review remote management dependencies and minimize the permitted scope.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-009",
+    "title": "NTLMv1 acceptance",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective LAN Manager authentication policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the DC accepts NTLMv1 outside the approved compatibility window. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Legacy hosts can lose domain access.",
+    "remediation_steps": [
+      "Validate service telemetry before tightening the approved authentication level.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-010",
+    "title": "LM hash storage policy",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective LM hash storage prevention policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the policy permits new LM hashes. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Older applications may no longer authenticate.",
+    "remediation_steps": [
+      "Enable the approved prevention policy and plan regular password renewal.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-011",
+    "title": "Operating system support window",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: installed product, edition, support entitlement and assessment date",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the documented support window including licensed extensions has ended. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Migration requires capacity and operations planning.",
+    "remediation_steps": [
+      "Schedule a supported DC replacement and verify replication health.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-012",
+    "title": "DC object placement",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: approved DC organizational units and actual DC object parent",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a DC object is outside any approved OU without a current exception. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Moving an object changes the set of linked policies.",
+    "remediation_steps": [
+      "Review OU policy inheritance before approving relocation.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-013",
+    "title": "DC object ownership",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: approved DC ownership review summary",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a DC object owner is outside the approved owner set. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Recovery and delegation workflows can change.",
+    "remediation_steps": [
+      "Have the directory owner reconcile the assignment through change control.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register",
+      "https://pingcastle.com/PingCastleFiles/ad_hc_rules_list.html"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:P-DCOwner"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-014",
+    "title": "DC delegation baseline",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: approved DC delegation state review",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the recorded effective state diverges from the approved DC role baseline. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Domain controller authentication behavior depends on role and version.",
+    "remediation_steps": [
+      "Have the directory service owner reconcile the exception.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-015",
+    "title": "RODC allowed password replication scope",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective allowed replication scope assessment",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when reviewed eligible accounts exceed the site-approved offline access scope. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Branch sign-in availability can change during WAN outages.",
+    "remediation_steps": [
+      "Approve a site-specific allow policy with the branch owner.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register",
+      "https://pingcastle.com/PingCastleFiles/ad_hc_rules_list.html"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:P-RODCRevealOnDemand"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-016",
+    "title": "RODC denied password replication coverage",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective denied replication coverage assessment",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when required protected account groups lack effective denial. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Branch recovery access requires planning.",
+    "remediation_steps": [
+      "Reconcile branch policy with the privileged identity baseline.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register",
+      "https://pingcastle.com/PingCastleFiles/ad_hc_rules_list.html"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:P-RODCNeverReveal"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-017",
+    "title": "RODC privileged password caching",
+    "category": "Domain controllers hardening",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: sanitized RODC cache review count",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a validated review confirms protected credential material was cached. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Response can affect branch sign-in and service continuity.",
+    "remediation_steps": [
+      "Engage the identity incident process and correct replication policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register",
+      "https://pingcastle.com/PingCastleFiles/ad_hc_rules_list.html"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [
+      "PingCastle:P-RODCAdminRevealed"
+    ],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-018",
+    "title": "RODC delegated administration",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: approved RODC delegated administrator review",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a recorded branch administrator lacks current approval. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Removing the only local recovery operator can delay repairs.",
+    "remediation_steps": [
+      "Reconcile local branch responsibility with the delegation register.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-019",
+    "title": "Directory Services Restore Mode logon",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective DSRM logon policy",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the policy permits logon outside approved recovery conditions. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Recovery staff may need a revised access procedure.",
+    "remediation_steps": [
+      "Test the approved disaster recovery procedure before restoring standard policy.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-020",
+    "title": "Domain controller role inventory",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: installed Windows Server role inventory",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when an installed role falls outside the approved DC role manifest. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Role removal can interrupt dependent applications.",
+    "remediation_steps": [
+      "Migrate the dependent workload and remove the extra role through change control.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-021",
+    "title": "PDC time configuration",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: effective PDC emulator time source, provider and synchronization state",
+      "Operator baseline: approved DC role configuration"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the forest-root PDC does not use a site-approved reliable source or has sustained synchronization failure. Evaluate only the applicable DC role and retain evidence freshness. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Large time corrections can disrupt authentication.",
+    "remediation_steps": [
+      "Validate authoritative sources and pilot time service changes.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-028",
+    "title": "Preference password exposure",
+    "category": "Group Policy & SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "owner-supplied sanitized GPP review: cpassword present, policy identifier and coverage",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a reviewed preference item contains a nonempty cpassword attribute. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Dependent services may need coordinated credential updates.",
+    "remediation_steps": [
+      "Remove the obsolete preference and have the credential owner rotate the affected secret.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-029",
+    "title": "SYSVOL and NETLOGON secret review",
+    "category": "Group Policy & SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized script review: confirmed credential finding and reviewed coverage",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a validated review confirms a credential in an active deployment script. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Removing embedded credentials before updating consumers can interrupt deployment.",
+    "remediation_steps": [
+      "Coordinate removal and rotation with the credential owner.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-030",
+    "title": "GPO edit delegation",
+    "category": "Group Policy & SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized effective GPO editor compliance per protected scope",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when an effective editor falls outside the approved delegation policy. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Policy maintenance responsibilities may change.",
+    "remediation_steps": [
+      "Have the GPO owner review delegated change authority.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-031",
+    "title": "GPO ownership approval",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized GPO ownership approval",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a GPO owner lacks approval for its linked scope. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Ownership changes affect administrative recovery.",
+    "remediation_steps": [
+      "Reconcile the GPO ownership record with the change-management owner.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-032",
+    "title": "SYSVOL policy folder permissions",
+    "category": "Group Policy & SYSVOL",
+    "severity": "High",
+    "risk_score": 75,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized effective SYSVOL write-permission assessment",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the file-side policy permits changes outside the approved editor group. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Incorrect permissions can interrupt policy distribution.",
+    "remediation_steps": [
+      "Reconcile file permissions with the reviewed GPO delegation.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-033",
+    "title": "Scope and precedence of linked GPOs",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPMC export: site, domain and DC OU links, enabled/enforced flags and blocked inheritance",
+      "Operator baseline: approved scope, threshold or exception",
+      "Effective policy export: applied links, order, enforcement, inheritance, security and WMI filter results by scope"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the resulting effective policy scope omits a required link or violates approved precedence. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "A precedence change can alter many unrelated controls.",
+    "remediation_steps": [
+      "Test link order and inheritance in a representative scope.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-034",
+    "title": "Unlinked GPO review",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "forest-scoped GPMC link inventory including sites",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a GPO has no link across the complete applicable inventory and its retention approval expired. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "A GPO may be unlinked intentionally for rollback.",
+    "remediation_steps": [
+      "Archive its configuration and review it with the GPO owner.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-035",
+    "title": "Empty GPO review",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "GPMC settings and extension inventory for both user and machine halves",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a GPO has no configured settings or deployed extension payloads and no approved staging purpose. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "An ostensibly empty GPO may be reserved for a deployment.",
+    "remediation_steps": [
+      "Confirm staging status with the policy owner before retiring it.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-036",
+    "title": "Directory and SYSVOL GPO consistency",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "complete same-DC GPC and GPT GUID inventories across two snapshots",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a GUID is present on only one side after the approved replication convergence interval. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Premature restoration can overwrite a legitimate new policy.",
+    "remediation_steps": [
+      "Investigate replication and recover from a known-good GPO backup.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-037",
+    "title": "Privileged task deployment",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized review of GPO scheduled and immediate tasks",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a privileged task has an unapproved execution identity or unapproved writable payload. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Scheduled maintenance can fail if its identity loses needed access.",
+    "remediation_steps": [
+      "Review the task identity and secure the deployment source.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-038",
+    "title": "Privileged script deployment",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized GPO startup and shutdown script trust review",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when an active privileged script references a source outside approved change control. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Startup timing or application installation may change.",
+    "remediation_steps": [
+      "Move the deployment to an approved source and test on a pilot OU.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-039",
+    "title": "Software installation source integrity",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized GPO deployment package trust review",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a deployed package source allows changes outside the approved installer owner set. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Clients can lose access to install or repair packages.",
+    "remediation_steps": [
+      "Secure the deployment repository and validate package provenance.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-RGPO-040",
+    "title": "Logon script source integrity",
+    "category": "Group Policy & SYSVOL",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "sanitized assigned logon script source review",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a deployed script location allows an unauthorized writer. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Sign-in scripts can lose access to required libraries.",
+    "remediation_steps": [
+      "Secure the approved script repository and confirm client read access.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-011",
+    "title": "Command-line process event coverage",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "operator export: effective command-line process auditing and process creation auditing",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when either dependency is disabled where command-line telemetry is required. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Command-line evidence may include credentials supplied to other software.",
+    "remediation_steps": [
+      "Protect the Security log and pilot both audit settings.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-012",
+    "title": "Security log retention capacity",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "operator export: Security channel maximum bytes, measured byte rate and forwarding lag",
+      "Operator baseline: approved scope, threshold or exception",
+      "SOC export: effective usable bytes, peak bytes per hour, required retention hours"
+    ],
+    "ldap_filter": null,
+    "logic": "Return NOT_EVALUATED for absent observations, nonpositive peak rate or undefined retention target. Divide usable bytes by peak bytes per hour and compare with required retention hours. FAIL when retention at measured peak load falls below the SOC investigation or forwarding window. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Larger logs consume additional disk space.",
+    "remediation_steps": [
+      "Size and verify the Security log and forwarding path using observed volume.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-013",
+    "title": "Sysmon telemetry availability",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "operator export: expected Sysmon deployment and recent healthy forwarding attestations",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a required installation or its approved forwarding pipeline is unhealthy. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Collection volume and host overhead can increase.",
+    "remediation_steps": [
+      "Repair the existing deployment and verify expected events reach the SOC.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-014",
+    "title": "LAPS audit visibility",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "operator export: LAPS auditing policy and authorized validation receipt",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when a required password-access monitoring control failed an authorized verification. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Audit volume and monitoring access should be reviewed.",
+    "remediation_steps": [
+      "Coordinate a separate controlled validation with the LAPS service owner.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-015",
+    "title": "Decoy identity monitoring readiness",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "operator export: decoy monitoring requirement and alert test receipt",
+      "Operator baseline: approved scope, threshold or exception"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the required decoy monitoring plan has no validated alert route. Use an operator-supplied sanitized summary for sensitive evidence. Record only the owning policy or system and assessment outcome. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Mislabelled decoys can produce unnecessary incident escalations.",
+    "remediation_steps": [
+      "Assign an owner and document a separate authorized alert test.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Compare the effective value across snapshots and correlate changes with the deployment record.",
+    "references": [
+      "Microsoft Learn: Windows security baselines",
+      "Operator-approved effective configuration and exception register"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-016",
+    "title": "Audit coverage of domain root",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: sanitized SACL coverage review for domain root",
+      "Operator baseline: approved audit operations and principal scope"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the verified effective audit entries for domain root omit an operation or outcome required by the approved monitoring policy. Include inherited entries and qualifying audit policy in the review. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Broad directory auditing can fill Security logs rapidly.",
+    "remediation_steps": [
+      "Review narrowly scoped audit entries for domain root on a pilot object before deployment.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Validate a matching authorized directory event reaches the intended Security log and SOC destination.",
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-017",
+    "title": "Audit coverage of AdminSDHolder",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: sanitized SACL coverage review for AdminSDHolder",
+      "Operator baseline: approved audit operations and principal scope"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the verified effective audit entries for AdminSDHolder omit an operation or outcome required by the approved monitoring policy. Include inherited entries and qualifying audit policy in the review. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Broad directory auditing can fill Security logs rapidly.",
+    "remediation_steps": [
+      "Review narrowly scoped audit entries for AdminSDHolder on a pilot object before deployment.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Validate a matching authorized directory event reaches the intended Security log and SOC destination.",
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-018",
+    "title": "Audit coverage of protected GPOs",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: sanitized SACL coverage review for protected GPOs",
+      "Operator baseline: approved audit operations and principal scope"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the verified effective audit entries for protected GPOs omit an operation or outcome required by the approved monitoring policy. Include inherited entries and qualifying audit policy in the review. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Broad directory auditing can fill Security logs rapidly.",
+    "remediation_steps": [
+      "Review narrowly scoped audit entries for protected GPOs on a pilot object before deployment.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Validate a matching authorized directory event reaches the intended Security log and SOC destination.",
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-MON-019",
+    "title": "Audit coverage of certificate templates",
+    "category": "Monitoring & detection readiness",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: sanitized SACL coverage review for certificate templates",
+      "Operator baseline: approved audit operations and principal scope"
+    ],
+    "ldap_filter": null,
+    "logic": "FAIL when the verified effective audit entries for certificate templates omit an operation or outcome required by the approved monitoring policy. Include inherited entries and qualifying audit policy in the review. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Broad directory auditing can fill Security logs rapidly.",
+    "remediation_steps": [
+      "Review narrowly scoped audit entries for certificate templates on a pilot object before deployment.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Validate a matching authorized directory event reaches the intended Security log and SOC destination.",
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-022",
+    "title": "DC maintenance review for Netlogon secure channel updates",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: product, build revision and installed cumulative update",
+      "Operator advisory pack: CVE-2020-1472 applicable builds and required policy",
+      "Local DC export: applicable mitigation ID, effective state, role, collection time and policy revision"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare the exact product, revision and prerequisites with a dated vendor-reviewed local advisory for CVE-2020-1472. FAIL only for a proven missing required update or mitigation. NEEDS_VERIFICATION for the authoritative build and mitigation table. Return NOT_EVALUATED until supplied. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Patch installation and enforcement changes require replication and authentication validation.",
+    "remediation_steps": [
+      "Apply the applicable vendor servicing and compatibility guidance for CVE-2020-1472 in a staged DC maintenance window.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Track installed update and policy drift on each serviced DC.",
+    "references": [
+      "Microsoft Security Response Center: Security Update Guide",
+      "Microsoft Windows Server release health"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-023",
+    "title": "DC maintenance review for print service security updates",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: product, build revision and installed cumulative update",
+      "Operator advisory pack: PrintNightmare applicable builds and required policy",
+      "Local DC export: applicable mitigation ID, effective state, role, collection time and policy revision"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare the exact product, revision and prerequisites with a dated vendor-reviewed local advisory for PrintNightmare. FAIL only for a proven missing required update or mitigation. NEEDS_VERIFICATION for the authoritative build and mitigation table. Return NOT_EVALUATED until supplied. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Patch installation and enforcement changes require replication and authentication validation.",
+    "remediation_steps": [
+      "Apply the applicable vendor servicing and compatibility guidance for PrintNightmare in a staged DC maintenance window.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Track installed update and policy drift on each serviced DC.",
+    "references": [
+      "Microsoft Security Response Center: Security Update Guide",
+      "Microsoft Windows Server release health"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-024",
+    "title": "DC maintenance review for authentication relay mitigations",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: product, build revision and installed cumulative update",
+      "Operator advisory pack: PetitPotam applicable builds and required policy",
+      "Local DC export: applicable mitigation ID, effective state, role, collection time and policy revision"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare the exact product, revision and prerequisites with a dated vendor-reviewed local advisory for PetitPotam. FAIL only for a proven missing required update or mitigation. NEEDS_VERIFICATION for the authoritative build and mitigation table. Return NOT_EVALUATED until supplied. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Patch installation and enforcement changes require replication and authentication validation.",
+    "remediation_steps": [
+      "Apply the applicable vendor servicing and compatibility guidance for PetitPotam in a staged DC maintenance window.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Track installed update and policy drift on each serviced DC.",
+    "references": [
+      "Microsoft Security Response Center: Security Update Guide",
+      "Microsoft Windows Server release health"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-025",
+    "title": "DC maintenance review for directory account validation updates",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: product, build revision and installed cumulative update",
+      "Operator advisory pack: noPac applicable builds and required policy",
+      "Local DC export: applicable mitigation ID, effective state, role, collection time and policy revision"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare the exact product, revision and prerequisites with a dated vendor-reviewed local advisory for noPac. FAIL only for a proven missing required update or mitigation. NEEDS_VERIFICATION for the authoritative build and mitigation table. Return NOT_EVALUATED until supplied. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Patch installation and enforcement changes require replication and authentication validation.",
+    "remediation_steps": [
+      "Apply the applicable vendor servicing and compatibility guidance for noPac in a staged DC maintenance window.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Track installed update and policy drift on each serviced DC.",
+    "references": [
+      "Microsoft Security Response Center: Security Update Guide",
+      "Microsoft Windows Server release health"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-026",
+    "title": "DC maintenance review for certificate identity mapping updates",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: product, build revision and installed cumulative update",
+      "Operator advisory pack: CVE-2022-26923 applicable builds and required policy",
+      "Local DC export: applicable mitigation ID, effective state, role, collection time and policy revision"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare the exact product, revision and prerequisites with a dated vendor-reviewed local advisory for CVE-2022-26923. FAIL only for a proven missing required update or mitigation. NEEDS_VERIFICATION for the authoritative build and mitigation table. Return NOT_EVALUATED until supplied. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Patch installation and enforcement changes require replication and authentication validation.",
+    "remediation_steps": [
+      "Apply the applicable vendor servicing and compatibility guidance for CVE-2022-26923 in a staged DC maintenance window.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Track installed update and policy drift on each serviced DC.",
+    "references": [
+      "Microsoft Security Response Center: Security Update Guide",
+      "Microsoft Windows Server release health"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  },
+  {
+    "id": "ADS-DCH-027",
+    "title": "DC maintenance review for directory relay hardening",
+    "category": "Domain controllers hardening",
+    "severity": "Medium",
+    "risk_score": 50,
+    "maturity_level": 2,
+    "requires_privilege": "DomainUser",
+    "data_sources": [
+      "Operator export: product, build revision and installed cumulative update",
+      "Operator advisory pack: KrbRelayUp applicable builds and required policy",
+      "Local DC export: applicable mitigation ID, effective state, role, collection time and policy revision"
+    ],
+    "ldap_filter": null,
+    "logic": "Compare the exact product, revision and prerequisites with a dated vendor-reviewed local advisory for KrbRelayUp. FAIL only for a proven missing required update or mitigation. NEEDS_VERIFICATION for the authoritative build and mitigation table. Return NOT_EVALUATED until supplied. Require complete, current evidence for the selected scope. Return NOT_EVALUATED for an unknown result.",
+    "false_positive_notes": "Use the approved role-specific baseline and record its version. A policy link alone does not establish effective configuration.",
+    "impact_of_fix": "Patch installation and enforcement changes require replication and authentication validation.",
+    "remediation_steps": [
+      "Apply the applicable vendor servicing and compatibility guidance for KrbRelayUp in a staged DC maintenance window.",
+      "Refresh the effective evidence on the pilot and verify the result before broader rollout."
+    ],
+    "remediation_script": null,
+    "detection_guidance": "Track installed update and policy drift on each serviced DC.",
+    "references": [
+      "Microsoft Security Response Center: Security Update Guide",
+      "Microsoft Windows Server release health"
+    ],
+    "mitre_attack": [],
+    "equivalent_in": [],
+    "status_values": [
+      "PASS",
+      "FAIL",
+      "WARNING",
+      "NOT_EVALUATED",
+      "ERROR"
+    ]
+  }
+]
