@@ -79,8 +79,8 @@ def live_snapshot(args: argparse.Namespace, signin: OperatorSignIn | None = None
         ldap = ReadOnlyLDAP(LoggedTransport(transport), page_size=args.page_size,
                             delay=args.delay)
         snap = Collector(ldap, args.server or socket.gethostname()).run()
-    local = socket.gethostname().split(".")[0].lower()
-    is_dc = any(c["is_dc"] and c["sam"].rstrip("$").lower() == local for c in snap.computers)
+    from .localhost import this_machine_is_dc
+    is_dc = this_machine_is_dc(snap)
     if args.no_registry:
         snap.unavailable["registry"] = "Skipped by --no-registry"
     elif not is_dc:

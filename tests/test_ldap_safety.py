@@ -118,6 +118,18 @@ class LDAPSafetyTests(unittest.TestCase):
             list(ReadOnlyLDAP(PagedTransport([1], attrs=("cn",)), delay=0).search(
                 SearchQuery("DC=x", "(objectClass=*)", ("objectClass",))))
 
+    def test_attribute_names_are_matched_without_case(self) -> None:
+        """AD answers ms-DS-CreatorSID as mS-DS-CreatorSID (the schema spelling)."""
+        class SchemaCase:
+            def pages(self, query, *, page_size, timeout):
+                yield (DirectoryEntry("CN=pc", {"mS-DS-CreatorSID": (b"x",), "SAMACCOUNTNAME": ("pc$",),
+                                                "member;range=0-1": ("a",)}),)
+        entry = next(ReadOnlyLDAP(SchemaCase(), delay=0).search(
+            SearchQuery("DC=x", "(objectClass=*)", ("ms-DS-CreatorSID", "sAMAccountName", "member"))))
+        self.assertEqual(entry.one("ms-DS-CreatorSID"), b"x")
+        self.assertEqual(entry.text("sAMAccountName"), "pc$")
+        self.assertEqual(entry.attributes["member"], ("a",))
+
     def test_invalid_limits(self) -> None:
         with self.assertRaises(ValueError):
             ReadOnlyLDAP(PagedTransport([]), timeout=float("nan"))

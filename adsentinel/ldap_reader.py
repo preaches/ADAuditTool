@@ -150,7 +150,10 @@ class ReadOnlyLDAP:
 
     def search(self, query: SearchQuery) -> Iterator[DirectoryEntry]:
         count = 0
-        allowed = set(query.attributes)
+        # LDAP attribute names are case-insensitive and AD answers with the schema's own
+        # spelling (ask for ms-DS-CreatorSID, get mS-DS-CreatorSID). Compare without case
+        # and hand the checks the spelling they asked for.
+        canonical = {name.lower(): name for name in query.attributes}
         for page in self._transport.pages(query, page_size=self.page_size, timeout=self.timeout):
             if count:
                 sleep(self.delay)
@@ -161,11 +164,24 @@ class ReadOnlyLDAP:
                 raise ValueError("Transport exceeded the requested page size")
             for entry in page:
                 # Attribute names may carry range suffixes, e.g. member;range=0-1499.
-                if not {name.split(";")[0] for name in entry.attributes} <= allowed:
-                    raise ValueError("Transport returned an unsolicited attribute")
+                unsolicited = sorted(name for name in entry.attributes
+                                     if name.split(";")[0].lower() not in canonical)
+                if unsolicited:
+                    raise ValueError("Transport returned an unsolicited attribute: %s"
+                                     % ", ".join(unsolicited[:3]))
+                entry = self._canonical_names(entry, canonical)
                 if any(";" in name for name in entry.attributes):
                     entry = self._merge_ranges(entry)
                 yield entry
+
+    @staticmethod
+    def _canonical_names(entry: DirectoryEntry, canonical: dict[str, str]) -> DirectoryEntry:
+        renamed: dict[str, tuple[Value, ...]] = {}
+        for name, values in entry.attributes.items():
+            base, sep, suffix = name.partition(";")
+            key = canonical[base.lower()] + sep + suffix
+            renamed[key] = renamed.get(key, ()) + tuple(values)
+        return DirectoryEntry(entry.dn, renamed)
 
     def _merge_ranges(self, entry: DirectoryEntry) -> DirectoryEntry:
         """Give 'name;range=0-1499' its plain name so checks see the values. The rest of the

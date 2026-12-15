@@ -584,7 +584,7 @@ class Collector:
     def _userpassword(self) -> None:
         """Only the existence of a value is tested (in the filter); no value is requested."""
         query = SearchQuery(self.base, "(&(objectCategory=person)(|(userPassword=*)"
-                            "(unixUserPassword=*)(unicodePwd=*)(msSFU30Password=*)))",
+                            "(unixUserPassword=*)(msSFU30Password=*)))",
                             ("sAMAccountName",))
         self.snap.userpassword_accounts = [e.text("sAMAccountName") or e.dn
                                            for e in self.ldap.search(query)]

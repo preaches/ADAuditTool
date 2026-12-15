@@ -5,7 +5,7 @@ dist/
 wheelhouse/
 .venv/
 ADSentinel_*/
-*.spec.bak
+*.spec
 snapshot.json
 report.json
 report.html

@@ -305,3 +305,11 @@ class ModulePipelineTests(unittest.TestCase):
         findings = {f.check_id: f.status.value for f in run_checks(s).findings}
         self.assertEqual((findings["ADS-PWD-001"], findings["ADS-PWD-002"], findings["ADS-PWD-003"]),
                          ("FAIL", "FAIL", "FAIL"))
+
+
+class LocalDcTests(unittest.TestCase):
+    def test_product_type(self) -> None:
+        from adsentinel.localhost import local_is_dc
+        self.assertTrue(local_is_dc(lambda k, n: "LanmanNT"))
+        self.assertFalse(local_is_dc(lambda k, n: "ServerNT"))
+        self.assertFalse(local_is_dc(lambda k, n: (_ for _ in ()).throw(OSError("denied"))))

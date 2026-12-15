@@ -139,8 +139,8 @@ def run_events(snap: Snapshot, args: argparse.Namespace, is_dc: bool) -> None:
 
 def run_all(snap: Snapshot, args: argparse.Namespace, signin, progress: Progress | None = None) -> None:
     progress = progress or _noop
-    local = socket.gethostname().split(".")[0].lower()
-    is_dc = any(c.get("is_dc") and c["sam"].rstrip("$").lower() == local for c in snap.computers)
+    from .localhost import this_machine_is_dc
+    is_dc = this_machine_is_dc(snap)
     for name, fn in (("Hosts", lambda: run_hosts(snap, args, signin, progress)),
                      ("TLS", lambda: run_tls(snap, args, progress)),
                      ("Events", lambda: run_events(snap, args, is_dc)),

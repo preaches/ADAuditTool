@@ -35,6 +35,32 @@ REGISTRY_VALUES: tuple[tuple[str, str], ...] = (
 )
 
 
+def local_is_dc(reader: Callable[[str, str], Any] | None = None) -> bool:
+    """True when this machine is a domain controller (ProductType 'LanmanNT'). Does not depend
+    on the directory read succeeding."""
+    if reader is None:
+        if sys.platform != "win32":
+            return False
+        import winreg
+
+        def reader(key: str, name: str) -> Any:  # type: ignore[misc]
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key, 0,
+                                winreg.KEY_READ | winreg.KEY_WOW64_64KEY) as handle:
+                return winreg.QueryValueEx(handle, name)[0]
+    try:
+        value = reader(r"SYSTEM\CurrentControlSet\Control\ProductOptions", "ProductType")
+    except OSError:
+        return False
+    return str(value).strip().lower() == "lanmannt"
+
+
+def this_machine_is_dc(snap) -> bool:
+    import socket
+    local = socket.gethostname().split(".")[0].lower()
+    return local_is_dc() or any(c.get("is_dc") and c["sam"].rstrip("$").lower() == local
+                                for c in snap.computers)
+
+
 def registry_key(key: str, name: str) -> str:
     return "HKLM\\%s|%s" % (key, name)
 
