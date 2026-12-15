@@ -16,8 +16,19 @@ class PackagingTests(unittest.TestCase):
 
     def test_build_bundles_the_whole_package(self) -> None:
         text = (ROOT / "build.ps1").read_text(encoding="utf-8")
-        self.assertRegex(text, r"--collect-submodules\s+adsentinel\b")      # dynamic imports are invisible to PyInstaller
+        self.assertRegex(text, r"--collect-submodules[\"',\s]+adsentinel\b")   # dynamic imports are invisible to PyInstaller
         self.assertIn("adsentinel_exe.py", text)
+
+    def test_window_build_has_no_console_and_an_icon(self) -> None:
+        text = (ROOT / "build.ps1").read_text(encoding="utf-8")
+        self.assertIn("--windowed --name ADSentinel ", text)
+        self.assertIn("--console --name ADSentinel-cli", text)
+        ico = (ROOT / "assets" / "ADSentinel.ico").read_bytes()
+        self.assertEqual(ico[:4], b"\0\0\1\0")                                  # ICO header
+        self.assertGreaterEqual(int.from_bytes(ico[4:6], "little"), 6)            # several sizes
+        from adsentinel import assets
+        import base64
+        self.assertEqual(base64.b64decode(assets.LOGO_64)[:8], b"\x89PNG\r\n\x1a\n")
 
     def test_no_other_dynamic_imports(self) -> None:
         for path in (ROOT / "adsentinel").rglob("*.py"):

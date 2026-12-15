@@ -44,8 +44,12 @@ def run_hosts(snap: Snapshot, args: argparse.Namespace, signin, progress: Progre
         for name in ("hosts", "ca config", "web enrollment"):
             snap.unavailable[name] = "Remote host module unavailable: %s" % exc
         return
+    from .selection import host_readers
+    readers = host_readers(getattr(args, "selected", None))
     options = HostOptions(scope=args.hosts, active_days=args.host_days, max_hosts=args.max_hosts,
-                          workers=args.host_workers, timeout=args.host_timeout)
+                          workers=args.host_workers, timeout=args.host_timeout,
+                          include=getattr(args, "include", "") or "", exclude=getattr(args, "exclude", "") or "",
+                          ou=getattr(args, "ou", "") or "", **readers)
     try:
         collect_hosts(snap, api, identity, options,
                       lambda d, t, h: progress("Hosts", d, t, h))
@@ -67,13 +71,15 @@ def run_tls(snap: Snapshot, args: argparse.Namespace, progress: Progress) -> Non
         targets = [(c["dns"], role(c)) for c in snap.computers
                    if c.get("enabled") and c.get("dns") and role(c) in wanted]
     targets += [(ca["dns"], "Server") for ca in snap.pki.get("cas", []) if ca.get("dns")]
+    from .selection import parse_ports
+    override = parse_ports(getattr(args, "tls_ports", "") or "")
     by_ports: dict[tuple[int, ...], list[str]] = {}
     seen = set()
     for host, kind in targets:
         if host.lower() in seen:
             continue
         seen |= {host.lower()}
-        by_ports.setdefault(TLS_PORTS.get(kind, (3389,)), []).append(host)
+        by_ports.setdefault(override or TLS_PORTS.get(kind, (3389,)), []).append(host)
     out: list[dict[str, Any]] = []
     total = sum(len(h) * len(p) for p, h in by_ports.items())
     done = [0]

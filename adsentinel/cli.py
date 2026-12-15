@@ -21,7 +21,7 @@ from .report import to_html, to_json
 from .snapshot import Collector, Snapshot
 from .signin import OperatorSignIn
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 FORBIDDEN_OUTPUT = ("sysvol", "netlogon", "ntds", "\\windows\\")
 log = logging.getLogger("adsentinel")
 
@@ -111,8 +111,61 @@ def live_snapshot(args: argparse.Namespace, signin: OperatorSignIn | None = None
     return snap
 
 
+def apply_selection(args: argparse.Namespace) -> argparse.Namespace:
+    """Resolve --profile / --preset / --checks / --skip into args.selected and switch off
+    every collector that no selected check needs."""
+    from .selection import Profile, match_ids, needed_sources, preset_ids
+    profile = getattr(args, "profile", None)
+    selected: set[str] | None = None
+    if profile:
+        loaded = Profile.load(Path(profile))
+        for key, value in vars(loaded).items():
+            if key in ("name", "checks", "username", "out_root"):
+                continue
+            if getattr(args, key, None) in (None, "", parser_default(key)):
+                setattr(args, key, value)
+        if loaded.checks:
+            selected = set(loaded.checks)
+    if getattr(args, "preset", None):
+        selected = preset_ids(args.preset)
+    if getattr(args, "checks", None):
+        selected = match_ids(args.checks.split(","))
+    if getattr(args, "skip", None):
+        selected = (selected if selected is not None else {c.id for c in all_checks()}) - match_ids(args.skip.split(","))
+    if selected is not None and not selected:
+        raise ValueError("No check is selected.")
+    args.selected = selected
+    need = needed_sources(selected)
+    if "hosts" not in need:
+        args.hosts = "off"
+    if "tls" not in need:
+        args.tls = "off"
+    if "events" not in need:
+        args.event_days = 0
+    if "passwords" not in need:
+        args.hashfile = None
+        args.dsinternals = None
+    if "registry" not in need:
+        args.no_registry = True
+    if "sysvol" not in need:
+        args.no_sysvol = True
+    return args
+
+
+_DEFAULTS: dict[str, object] = {}
+
+
+def parser_default(key: str):
+    return _DEFAULTS.get(key)
+
+
 def cmd_scan(args: argparse.Namespace) -> int:
     signin = None
+    try:
+        apply_selection(args)
+    except (ValueError, OSError) as exc:
+        print("Invalid selection: %s" % exc, file=sys.stderr)
+        return 3
     try:
         if args.username is not None:
             if args.fixture:
@@ -150,7 +203,7 @@ def scan_to_folder(args: argparse.Namespace, *, signin: OperatorSignIn | None = 
             snap = live_snapshot(args, signin, progress)
         if progress:
             progress("Analysis", 0, 0, "Running checks and writing reports")
-        result = run_checks(snap)
+        result = run_checks(snap, only=getattr(args, "selected", None))
         (out / "report.html").write_text(to_html(result), encoding="utf-8")
         (out / "report.json").write_text(to_json(result), encoding="utf-8")
         scripts = out / "remediation"
@@ -202,9 +255,17 @@ def cmd_ui(args: argparse.Namespace) -> int:
 
 
 def cmd_list(args: argparse.Namespace) -> int:
+    from .selection import PRESETS, preset_ids, source_of
+    if getattr(args, "presets", False):
+        for name, text in PRESETS.items():
+            print("%-26s %3d checks  %s" % (name, len(preset_ids(name)), text))
+        return 0
+    wanted = preset_ids(args.preset) if getattr(args, "preset", None) else None
     for c in all_checks():
+        if wanted is not None and c.id not in wanted:
+            continue
         m = c.metadata
-        print("%-14s %-8s %-28s %s" % (m.id, m.severity.value, m.category[:28], m.title))
+        print("%-14s %-8s %-18s %-28s %s" % (m.id, m.severity.value, source_of(c), m.category[:28], m.title))
     return 0
 
 
@@ -251,6 +312,15 @@ def main(argv: list[str] | None = None) -> int:
                    help="TLS/BSI grading of DC, server (and client) endpoints (default: servers)")
     m.add_argument("--event-days", type=int, default=7,
                    help="hardening readiness from this DC's event logs; 0 turns it off")
+    m.add_argument("--include", default="", help="only hosts matching these patterns, e.g. 'srv*,*.prod.corp'")
+    m.add_argument("--exclude", default="", help="skip hosts matching these patterns")
+    m.add_argument("--ou", default="", help="only computers whose DN contains this, e.g. 'OU=Servers'")
+    m.add_argument("--tls-ports", default="", help="TLS ports for every host, e.g. '443,636,3389'")
+    sel = s.add_argument_group("check selection (default: all checks)")
+    sel.add_argument("--preset", help="run a preset; see: list-checks --presets")
+    sel.add_argument("--checks", help="comma-separated ids, globs or categories, e.g. 'ADS-KRB-*,ADS-ACL-005'")
+    sel.add_argument("--skip", help="checks to leave out (ids, globs or categories)")
+    sel.add_argument("--profile", help="load a profile saved from the window (JSON)")
     pw = s.add_argument_group("shared-password analysis (names only, optional)")
     pw.add_argument("--hashfile", help="NT hash export (secretsdump/pwdump/DSInternals/user:hash)")
     pw.add_argument("--dsinternals", help="DSInternals module folder (runs Test-PasswordQuality)")
@@ -261,12 +331,16 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("new")
     d.add_argument("--out", help="also write the comparison to this file")
     d.set_defaults(func=cmd_diff)
-    sub.add_parser("list-checks").set_defaults(func=cmd_list)
+    lc = sub.add_parser("list-checks", help="list checks (optionally of one preset)")
+    lc.add_argument("--preset", help="only the checks of this preset")
+    lc.add_argument("--presets", action="store_true", help="list the presets")
+    lc.set_defaults(func=cmd_list)
     u = sub.add_parser("ui", help="open the window")
     u.add_argument("--selftest", action="store_true", help="build the window, close it, exit")
     u.set_defaults(func=cmd_ui)
     e = sub.add_parser("explain")
     e.add_argument("check_id")
     e.set_defaults(func=cmd_explain)
+    _DEFAULTS.update({a.dest: a.default for a in s._actions})
     args = p.parse_args(argv)
     return args.func(args)

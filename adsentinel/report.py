@@ -15,7 +15,7 @@ from typing import Any
 from .core import Status
 from .engine import ScanResult
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ORDER = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Info": 4}
 STATUS_ORDER = {Status.FAIL: 0, Status.WARNING: 1, Status.ERROR: 2, Status.NOT_EVALUATED: 3,
                 Status.PASS: 4}
@@ -153,6 +153,11 @@ q.oninput=apply;apply();})();
 """
 
 
+def _logo() -> str:
+    from .assets import LOGO_64
+    return LOGO_64
+
+
 def _gauge(score: float | None) -> str:
     value = 0 if score is None else max(0.0, min(100.0, score))
     color = "#15803d" if value < 25 else "#c99400" if value < 50 else "#e0590b" if value < 75 else "#b42318"
@@ -254,10 +259,10 @@ def to_html(result: ScanResult) -> str:
     path_count = sum(1 for a in paths.affected_objects if a.identifier != "Choke point") if paths else 0
     parts = ["<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,"
              "initial-scale=1'><title>ADSentinel - %s</title><style>%s</style>" % (escape(domain), CSS),
-             "<header><div class=brand><div class=logo>A</div>ADSentinel &middot; Active Directory security assessment</div>"
+             "<header><div class=brand><img src='data:image/png;base64,%s' width=32 height=32 alt=''>ADSentinel &middot; Active Directory security assessment</div>"
              "<h1>%s</h1><div class=meta><span>Domain controller <b>%s</b></span><span>Scanned <b>%s</b></span>"
              "<span>Identity <b>%s</b></span><span>Version <b>%s</b></span><span><b>Read-only</b> assessment</span>"
-             "</div></header><main>" % (escape(domain), escape(snap.server or "local"), escape(when),
+             "</div></header><main>" % (_logo(), escape(domain), escape(snap.server or "local"), escape(when),
                                        escape(str(snap.host_scan.get("identity", "current session"))), VERSION)]
     parts.append("<div class=grid>")
     parts.append("<div class='card kpi'><small>Risk score</small><div class=gauge>%s<div><div class=s>0 best, 100 worst"

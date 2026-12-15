@@ -63,6 +63,9 @@ class HostOptions:
     services: bool = True
     pipes: bool = True
     adcs: bool = True
+    include: str = ""
+    exclude: str = ""
+    ou: str = ""
 
 
 def role(computer: dict[str, Any]) -> str:
@@ -72,9 +75,12 @@ def role(computer: dict[str, Any]) -> str:
 
 
 def select_targets(snap, options: HostOptions) -> list[dict[str, Any]]:
+    from ..selection import host_matches
     out = []
     for c in snap.computers:
         if not c.get("enabled") or not c.get("dns"):
+            continue
+        if not host_matches(c, options.include, options.exclude, options.ou):
             continue
         last = c.get("last_logon")
         if not c.get("is_dc") and (last is None or (snap.collected_at - last) / 86400 > options.active_days):
@@ -140,7 +146,7 @@ def collect_host(api, computer: dict[str, Any], options: HostOptions, domain_sid
     if options.registry:
         got = guarded("registry", lambda: api.registry(host, list(HOST_REGISTRY))[0])
         rec["registry"] = got
-    if options.services and rec["registry"] is not None:
+    if options.services and (rec["registry"] is not None or not options.registry):
         rec["services"] = guarded("services", lambda: _services(api, host))
     if options.pipes:
         rec["pipes"] = {"spoolss": guarded("pipe spoolss", lambda: api.pipe_exists(host, "spoolss")),
@@ -250,7 +256,9 @@ def collect_hosts(snap, api, identity, options: HostOptions,
     snap.host_scan = {"identity": identity.display, "targets": len(targets),
                       "reachable": sum(1 for r in results if r.get("reachable")),
                       "seconds": round(time.time() - started, 1), "scope": options.scope,
-                      "active_days": options.active_days}
+                      "active_days": options.active_days,
+                      "filters": {k: v for k, v in (("include", options.include), ("exclude", options.exclude),
+                                                    ("ou", options.ou)) if v}}
     if ca_names and not snap.ca_config:
         snap.unavailable["ca config"] = ("CA registry could not be read (RemoteRegistry service "
                                          "stopped, access denied or CA host not in scope).")

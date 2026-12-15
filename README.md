@@ -1,15 +1,20 @@
+<img src="assets/logo-256.png" width="96" align="right">
+
 # ADSentinel
 
 **Read-only Active Directory security assessment for on-premises, offline environments.**
-One self-contained `ADSentinel.exe` that you run on a domain controller. It needs no
+One self-contained `ADSentinel.exe` (a clean desktop window, no console) that you run on a domain controller. It needs no
 installation, no internet, no agents and no third-party tools. Enter a username and password and it
 audits the directory, then reaches every server and client from the DC over Kerberos. It writes a
 professional HTML report, a JSON report and PowerShell fix scripts, and it never changes anything.
 
 ```
-ADSentinel.exe                                   # opens the desktop window
-ADSentinel.exe scan --username CORP\auditor --save-snapshot --out D:\Audit
+ADSentinel.exe                                       # opens the desktop window
+ADSentinel-cli.exe scan --username CORP\auditor --save-snapshot --out D:\Audit
+ADSentinel-cli.exe scan --preset "AD CS"             # or --checks "ADS-KRB-*,ADS-ACL-005" / --profile weekly.json
 ```
+
+![New scan](docs/img/scan.png)
 
 ![Dashboard](docs/img/dashboard.png)
 
@@ -33,19 +38,33 @@ ADSentinel.exe scan --username CORP\auditor --save-snapshot --out D:\Audit
 `ADSentinel.exe list-checks` lists them all. `ADSentinel.exe explain ADS-ACL-007` explains one.
 [docs/CHECKS.md](docs/CHECKS.md) is the generated catalogue.
 
+## Choose exactly what runs
+
+* **Checks page:** tick single checks, whole categories or severities, search by id or title, or
+  start from a preset (*Full assessment, Directory only, Critical and High, Servers and clients,
+  AD CS, Attack paths and Tier 0, Hardening readiness*).
+* **Only what is needed is collected:** no host is contacted when no host check is ticked, services
+  are only enumerated when ADS-HOST-007 needs them, event logs only for the readiness checks, etc.
+* **Targets:** scope (off / DCs / servers / all), include and exclude patterns (`srv*`, `*.prod.corp`),
+  an OU filter, active-in-last-N-days, parallel connections, timeout, TLS scope and ports.
+* **Profiles:** save the whole setup (checks + targets + modules, never the password) as JSON and
+  load it again in the window or with `ADSentinel-cli.exe scan --profile file.json`.
+* CLI equivalents: `--preset`, `--checks`, `--skip` (ids, globs or category names), `--include`,
+  `--exclude`, `--ou`, `--tls-ports`, `list-checks --presets`.
+
 ## Run it
 
 1. Copy `ADSentinel.exe` to a domain controller (or an admin workstation; DC registry, SYSVOL and
    event checks then show as *not evaluated*).
-2. Double-click it. On **New scan**, enter `DOMAIN\user` (or `user@domain.fqdn`) and the password,
+2. Double-click it (no console window opens). On **New scan**, enter `DOMAIN\user` (or `user@domain.fqdn`) and the password,
    choose which computers to audit, and click **Start scan**. Leave both fields blank to use the
    current Windows session.
 3. Read the **Dashboard**, drill into **Findings**, **Servers & clients** and **Attack paths**, or
    open `report.html`.
 
-| Servers & clients | Findings | HTML report |
+| Checks | Findings | HTML report |
 | --- | --- | --- |
-| ![Hosts](docs/img/hosts.png) | ![Findings](docs/img/findings.png) | ![Report](docs/img/report.png) |
+| ![Checks](docs/img/checks.png) | ![Findings](docs/img/findings.png) | ![Report](docs/img/report.png) |
 
 ### How the remote host module authenticates
 
@@ -68,13 +87,15 @@ in *Host collection coverage* and their checks are not counted as passed.
 ### Command line
 
 ```
-ADSentinel.exe scan [--username DOMAIN\user] [--out DIR] [--save-snapshot]
-                    [--hosts off|dcs|servers|all] [--host-days 60] [--host-workers 16]
-                    [--tls off|dcs|servers|all] [--event-days 7]
+ADSentinel-cli.exe scan [--username DOMAIN\user] [--out DIR] [--save-snapshot]
+                    [--preset NAME | --checks LIST] [--skip LIST] [--profile FILE]
+                    [--hosts off|dcs|servers|all] [--include PAT] [--exclude PAT] [--ou TEXT]
+                    [--host-days 60] [--host-workers 16] [--host-timeout 4]
+                    [--tls off|dcs|servers|all] [--tls-ports 443,636] [--event-days 7]
                     [--hashfile export.txt | --dsinternals DIR --ifm-dir DIR]
-ADSentinel.exe scan --fixture snapshot.json      # re-analyse offline, no connection
-ADSentinel.exe diff old\report.json new\report.json
-ADSentinel.exe list-checks | explain <ID> | ui
+ADSentinel-cli.exe scan --fixture snapshot.json      # re-analyse offline, no connection
+ADSentinel-cli.exe diff old\report.json new\report.json
+ADSentinel-cli.exe list-checks [--preset NAME | --presets] | explain <ID> | ui
 ```
 
 Exit codes: 0 no failures, 1 failures, 2 a Critical failure, 3 nothing could be evaluated.
@@ -97,8 +118,14 @@ See [docs/SAFETY_CASE.md](docs/SAFETY_CASE.md).
 ## Build the exe (on a build machine, never on the DC)
 
 ```powershell
-.\build.ps1        # runs the tests, builds dist\ADSentinel.exe, smoke-tests it
+.\build.ps1        # runs the tests, builds both exes with the logo, smoke-tests them
 ```
+
+* `dist\ADSentinel.exe`: windowed app, no console window. Started from a command prompt with
+  arguments it still prints to that prompt.
+* `dist\ADSentinel-cli.exe`: console build for scripts and scheduled scans (it waits and returns
+  the exit code).
+* Running from source: double-click `ADSentinel.pyw` (pythonw, no console) or `python -m adsentinel`.
 
 There are no runtime dependencies beyond the Python standard library. Offline build: run
 `pip download pyinstaller -d wheelhouse` on a connected machine and copy the folder over.

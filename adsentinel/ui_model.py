@@ -224,15 +224,114 @@ def build_scan_args(*, server: str = "", ldaps: bool = False, no_registry: bool 
                     save_snapshot: bool = False, hosts: str = "all", host_days: int = 60,
                     tls: str = "servers", event_days: int = 7, hashfile: str = "",
                     workers: int = 16) -> argparse.Namespace:
+    """Kept for scripts and tests; the window uses args_from_profile."""
+    from .selection import Profile
+    profile = Profile(hosts=hosts, host_days=host_days, tls=tls, event_days=event_days,
+                      hashfile=hashfile, host_workers=workers, save_snapshot=save_snapshot,
+                      out_root=out_root)
+    args = args_from_profile(profile, snapshot=snapshot)
+    args.server, args.ldaps = server.strip() or None, ldaps
+    args.no_registry, args.no_sysvol = args.no_registry or no_registry, args.no_sysvol or no_sysvol
+    return args
+
+
+def args_from_profile(profile, snapshot: str = "", selected: set[str] | None = None) -> argparse.Namespace:
     """The same options the command line has, so window and CLI behave identically."""
-    out = Path(out_root or ".") / time.strftime("ADSentinel_%Y%m%d_%H%M%S")
-    return argparse.Namespace(
-        server=server.strip() or None, ldaps=ldaps, out=str(out), sysvol=None,
-        no_registry=no_registry, no_sysvol=no_sysvol, page_size=500, delay=0.1,
-        fixture=snapshot.strip() or None, save_snapshot=save_snapshot,
-        hosts=hosts, host_days=host_days, max_hosts=5000, host_workers=workers, host_timeout=4.0,
-        tls=tls, event_days=event_days, hashfile=hashfile.strip() or None, dsinternals=None,
-        ifm_dir=None)
+    from .cli import apply_selection
+    profile.validate()
+    out = Path(profile.out_root or ".") / time.strftime("ADSentinel_%Y%m%d_%H%M%S")
+    args = argparse.Namespace(
+        server=None, ldaps=False, out=str(out), sysvol=None, no_registry=False, no_sysvol=False,
+        page_size=profile.page_size, delay=profile.delay, fixture=snapshot.strip() or None,
+        save_snapshot=profile.save_snapshot, hosts=profile.hosts, host_days=int(profile.host_days),
+        max_hosts=int(profile.max_hosts), host_workers=int(profile.host_workers),
+        host_timeout=float(profile.host_timeout), include=profile.include, exclude=profile.exclude,
+        ou=profile.ou, tls=profile.tls, tls_ports=profile.tls_ports, event_days=int(profile.event_days),
+        hashfile=profile.hashfile.strip() or None, dsinternals=None, ifm_dir=None,
+        profile=None, preset=None, checks=None, skip=None)
+    apply_selection(args)
+    if selected is not None:
+        if not selected:
+            raise ValueError("Select at least one check on the Checks page.")
+        args.checks = None
+        args.selected = set(selected)
+        from .selection import needed_sources
+        need = needed_sources(args.selected)
+        for key, attr, off in (("hosts", "hosts", "off"), ("tls", "tls", "off"), ("events", "event_days", 0),
+                               ("passwords", "hashfile", None)):
+            if key not in need:
+                setattr(args, attr, off)
+        args.no_registry = args.no_registry or "registry" not in need
+        args.no_sysvol = args.no_sysvol or "sysvol" not in need
+    return args
+
+
+class CheckSelection:
+    """State of the check picker: which checks are ticked, grouped by category."""
+
+    def __init__(self) -> None:
+        from .selection import all_checks, source_of
+        self.rows: list[dict[str, Any]] = []
+        for c in all_checks():
+            m = c.metadata
+            self.rows.append({"id": m.id, "title": m.title, "category": m.category,
+                              "severity": m.severity.value, "source": source_of(c),
+                              "logic": m.logic, "fix": list(m.remediation_steps),
+                              "impact": m.impact_of_fix})
+        self.by_id = {r["id"]: r for r in self.rows}
+        self.selected: set[str] = set(self.by_id)
+        self.preset = "Full assessment"
+
+    def categories(self) -> list[str]:
+        return sorted({r["category"] for r in self.rows})
+
+    def in_category(self, category: str, search: str = "") -> list[dict[str, Any]]:
+        needle = search.strip().lower()
+        rows = [r for r in self.rows if r["category"] == category and (
+            not needle or needle in (r["id"] + " " + r["title"] + " " + r["source"]).lower())]
+        return sorted(rows, key=lambda r: (SEVERITY_RANK.get(r["severity"], 9), r["id"]))
+
+    def state(self, category: str) -> str:
+        ids = {r["id"] for r in self.rows if r["category"] == category}
+        chosen = len(ids & self.selected)
+        return "all" if chosen == len(ids) else "none" if not chosen else "some"
+
+    def toggle(self, check_id: str) -> None:
+        self.selected ^= {check_id}
+        self.preset = "Custom"
+
+    def set_category(self, category: str, on: bool) -> None:
+        ids = {r["id"] for r in self.rows if r["category"] == category}
+        self.selected = self.selected | ids if on else self.selected - ids
+        self.preset = "Custom"
+
+    def set_all(self, on: bool) -> None:
+        self.selected = set(self.by_id) if on else set()
+        self.preset = "Full assessment" if on else "Custom"
+
+    def set_severity(self, severity: str, on: bool) -> None:
+        ids = {r["id"] for r in self.rows if r["severity"] == severity}
+        self.selected = self.selected | ids if on else self.selected - ids
+        self.preset = "Custom"
+
+    def apply_preset(self, name: str) -> None:
+        from .selection import preset_ids
+        self.selected = preset_ids(name)
+        self.preset = name
+
+    def load(self, ids: list[str]) -> None:
+        self.selected = set(ids) & set(self.by_id) if ids else set(self.by_id)
+        self.preset = "Custom" if ids else "Full assessment"
+
+    def saved(self) -> list[str]:
+        return [] if self.selected == set(self.by_id) else sorted(self.selected)
+
+    def summary(self) -> dict[str, Any]:
+        from .selection import SOURCES, needed_sources
+        need = needed_sources(self.selected)
+        sources = ["Directory"] + [SOURCES[k][0] for k in SOURCES if k in need]
+        return {"selected": len(self.selected), "total": len(self.rows), "sources": sources,
+                "hosts": "hosts" in need}
 
 
 class ScanJob:
